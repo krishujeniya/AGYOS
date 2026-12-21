@@ -4,6 +4,6 @@
   "type": "module",
   "main": "server.js",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.2.0"
+    "@modelcontextprotocol/sdk": "^1.32.3"
   }
 }
