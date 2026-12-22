@@ -9,6 +9,12 @@ This guide details setting up the AGYOS development environment and local comman
 Install `agyos` directly (never overwrites `~/.gemini/` or existing plugins):
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/scripts/install-plugin.sh | bash
+```
+
+Or directly via Antigravity CLI:
+
+```bash
 agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos
 ```
 
@@ -32,7 +38,7 @@ git status
 ### 2. Python Runtime & Dependencies (`uv` Only)
 ```bash
 # Verify Python syntax across decision kernel and scripts
-uv run --with-requirements agyos/runtime/scripts/requirements.txt python -m compileall agyos/kernel/agyos_decision agyos/scripts
+uv run python -m compileall agyos/kernel/agyos_decision scripts
 ```
 
 ### 3. Static Frontend & Docs Verification
@@ -61,8 +67,8 @@ make lint
 # Build static frontend bundle into frontend/
 make build
 
-# Install AGYOS/gemini into ~/.gemini (with timestamped backup)
-make install
+# Install unified AGYOS plugin for detected coding agent CLI
+make install-plugin
 
 # Clean temporary caches and generated frontend/ artifacts
 make clean

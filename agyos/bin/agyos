@@ -47,7 +47,7 @@ require_sibling() {
     return 0
   fi
   echo "Optional plugin '${sib}' is not installed. Install with:" >&2
-  echo "  agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/${sib}" >&2
+  echo "  agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos" >&2
   return 1
 }
 

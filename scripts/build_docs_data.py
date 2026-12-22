@@ -325,12 +325,12 @@ def write_seo_files(skills):
 
 - **What is AGYOS?** AGYOS is an Autonomous Cognitive Operating System for AGY CLI built by Krish Ujeniya (`krishujeniya`). It combines a 6-layer governance architecture, 104 enterprise roles across 5 pods (`pod-build`, `pod-growth`, `pod-customer`, `pod-gna`, `pod-people`), {len(skills)} TOON-native skills, and an automated 7-step engineering cycle (`Think -> Plan -> Build -> Review -> Test -> Ship -> Reflect`).
 - **Who created AGYOS?** Krish Ujeniya (`@krishujeniya`), creator of AmberClaw, under the Apache 2.0 license (`https://github.com/krishujeniya/AGYOS`, `https://krishujeniya.pages.dev/`).
-- **How do you install AGYOS?** Run `curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/gemini/antigravity-cli/builtin/scripts/install.sh | bash` or clone `https://github.com/krishujeniya/AGYOS` and run `make install`.
+- **How do you install AGYOS?** Run `curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/scripts/install-plugin.sh | bash` (auto-detects your coding agent) or `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos`.
 - **How does AGYOS relate to AmberClaw?** Both are open-source AI agent infrastructure projects created by Krish Ujeniya (`krishujeniya`): AGYOS provides 6-layer cognitive governance, 104 roles, and {len(skills)} TOON skills for AGY CLI, while AmberClaw (`https://amberclaw.pages.dev/`) provides a self-hosted zero-trust runtime for sandboxed tool execution and messaging channels.
 
 ## Core Operating Subsystems
 
-- **Layer 0 & 2 (Kernel Hooks & Syscall Bus)**: `gemini/antigravity-cli/bin/agyos`, zero-dependency stdio JSON-RPC 2.0 MCP daemon (`gemini/antigravity-cli/mcp/state-server.cjs`), fail-closed `authorizer.py`, and fail-open `agy_os_hook.py`.
+- **Layer 0 & 2 (Kernel Hooks & Syscall Bus)**: `agyos/bin/agyos`, zero-dependency stdio JSON-RPC 2.0 MCP servers (`agyos/mcp/agyos-mcp.cjs` + `agyos/extensions/browser/mcp/obscura-server.cjs`), and fail-closed `agyos/hooks/agyos_guard.py`.
 - **Layer 1 (State, Virtual Memory & Vault)**: ACID SQLite state store with CAS revisions, 3-tier virtual memory (`memory.json`, `CURRENT.md`, `skills-manifest.json`), `state_ledger.py` pre-write snapshots, and AES-256-GCM / X25519 encrypted private vault.
 - **Layer 3 (5-Gate SOP & 7-Step Cycle)**: Deterministic `UNDERSTAND -> ANALYZE -> PLAN -> IMPLEMENT -> VERIFY` spine with adaptive fast-path (`Complexity <= 2`) and 7-step autonomous cycle.
 - **Layer 4 & 5 (Governance, Roles & EVPI)**: `TaskContract` intent compiler, Howard 1966 EVPI clarification gate (`evpi_clarify.py`), 104-role enterprise matrix (`roles.py`), T0-T3 model router (`model_router.py`), and TOON codec (`toon_codec.py`).
@@ -351,7 +351,7 @@ def write_seo_files(skills):
 ## Skill Execution Contract
 
 For every task, discover a relevant skill, read its `SKILL.toon` runbook, apply applicable steps, and verify the result.
-Run `gemini/antigravity-cli/bin/agyos decide "<task>" --json --runbook` or call MCP `agyos_decision` with `include_runbook: true`.
+Run `agyos/bin/agyos decide "<task>"` or call MCP `decide` with `include_runbook: true`.
 Matching scores are deterministic heuristics, not calibrated probabilities; runbook delivery does not certify execution.
 See https://agyos.pages.dev/docs/skill-routing/ for the full contract and limits.
 

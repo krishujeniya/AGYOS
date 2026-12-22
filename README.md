@@ -27,12 +27,14 @@ The system packages a Python cognitive decision kernel (`agyos/kernel/agyos_deci
 Install **AGYOS** as **one single self-contained plugin** (`agyos/` — 18 skills under ~920 startup tokens, 5 pod agents, 12 slash commands, 2 local MCP servers / 26 tools, 38 CLI commands, and all bundled extensions under `extensions/`):
 
 ```bash
+# Universal one-line install (auto-detects Antigravity, Claude Code, Gemini CLI)
+curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/scripts/install-plugin.sh | bash
+
 # Antigravity CLI (agy)
 agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos
 
 # Claude Code
-/plugin marketplace add krishujeniya/AGYOS
-/plugin install agyos@agyos
+/plugin marketplace add krishujeniya/AGYOS && /plugin install agyos@agyos
 
 # Gemini CLI
 gemini extensions install https://github.com/krishujeniya/AGYOS
@@ -40,7 +42,7 @@ gemini extensions install https://github.com/krishujeniya/AGYOS
 # OpenAI Codex CLI
 npx codex-marketplace add krishujeniya/AGYOS/agyos --plugin
 
-# Universal non-destructive installer (auto-detects CLI; supports Cursor, Copilot, OpenCode)
+# Local clone (supports --host antigravity|claude|gemini|codex|cursor|copilot|opencode|all)
 git clone https://github.com/krishujeniya/AGYOS.git && cd AGYOS && make install-plugin
 ```
 

@@ -1,21 +1,33 @@
 #!/usr/bin/env bash
-# install-plugin.sh — Non-destructive universal AGYOS plugin installer.
+# install-plugin.sh — One-line non-destructive universal AGYOS plugin installer.
+# Works both from a local clone and piped via:
+#   curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/scripts/install-plugin.sh | bash
 # Never overwrites ~/.gemini/config/GEMINI.md or existing user plugins.
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO_URL="${AGYOS_REPO_URL:-https://github.com/krishujeniya/AGYOS.git}"
+BRANCH="${AGYOS_BRANCH:-main}"
 HOST="auto"
 PACKS="core"
 SCOPE="user"
 DRY_RUN=false
+TMP_CLONE=""
+
+cleanup() {
+  if [[ -n "$TMP_CLONE" && -d "$TMP_CLONE" ]]; then
+    rm -rf -- "$TMP_CLONE"
+  fi
+}
+trap cleanup EXIT
 
 usage() {
   cat <<'EOF'
 Usage: install-plugin.sh [--host HOST] [--packs LIST] [--scope user|project] [--dry-run]
 
+One-line remote install:
+  curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/scripts/install-plugin.sh | bash
+
 Hosts: auto | antigravity | claude | gemini | codex | cursor | copilot | opencode | all
-Packs: core,browser,security,media,mcp-suite,pod-build,pod-growth,pod-customer,pod-gna,pod-people,gh,stripe,jira,workspace
 EOF
 }
 
@@ -30,6 +42,22 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+REPO_ROOT=""
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+  CANDIDATE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  if [[ -f "$CANDIDATE/agyos/plugin.json" ]]; then
+    REPO_ROOT="$CANDIDATE"
+  fi
+fi
+
+if [[ -z "$REPO_ROOT" ]]; then
+  command -v git >/dev/null 2>&1 || { echo "Error: git is required for remote install" >&2; exit 1; }
+  TMP_CLONE="$(mktemp -d "${TMPDIR:-/tmp}/agyos-install.XXXXXXXX")"
+  echo "Fetching AGYOS ($BRANCH)..."
+  git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$TMP_CLONE" >/dev/null 2>&1
+  REPO_ROOT="$TMP_CLONE"
+fi
+
 run_cmd() {
   if [[ "$DRY_RUN" == "true" ]]; then
     echo "[dry-run] $*"
@@ -38,7 +66,6 @@ run_cmd() {
   fi
 }
 
-IFS=',' read -r -a PACK_ARR <<< "$PACKS"
 PLUGIN_NAMES=("agyos")
 
 install_antigravity() {
