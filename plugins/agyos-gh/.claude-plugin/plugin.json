@@ -1,0 +1,28 @@
+{
+  "name": "agyos-gh",
+  "displayName": "AGYOS GitHub MCP",
+  "version": "4.0.0",
+  "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+  "author": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "github",
+    "mcp",
+    "pull-requests",
+    "issues"
+  ],
+  "userConfig": {
+    "AGY_GITHUB_MCP_PAT": {
+      "type": "string",
+      "title": "GitHub MCP PAT",
+      "description": "Fine-grained GitHub personal access token (read-only recommended unless writing issues).",
+      "required": true
+    }
+  }
+}

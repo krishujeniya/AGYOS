@@ -1,0 +1,28 @@
+{
+  "name": "agyos-workspace",
+  "displayName": "AGYOS Google Workspace MCP",
+  "version": "4.0.0",
+  "description": "Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by default until OAuth is configured).",
+  "author": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "google-workspace",
+    "drive",
+    "docs",
+    "mcp"
+  ],
+  "userConfig": {
+    "AGY_WORKSPACE_OAUTH_REF": {
+      "type": "string",
+      "title": "Google Workspace OAuth Token",
+      "description": "Scoped OAuth bearer token for Google Workspace MCP.",
+      "required": true
+    }
+  }
+}

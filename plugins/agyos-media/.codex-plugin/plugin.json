@@ -1,0 +1,6 @@
+{
+  "name": "agyos-media",
+  "version": "4.0.0",
+  "description": "Programmatic video editing, Manim explainers, faceless shorts, and Chopify clipping workflow skills (wrapper; zero bulky binaries bundled).",
+  "skills": "./skills/"
+}

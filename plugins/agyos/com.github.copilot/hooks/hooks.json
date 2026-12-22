@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "uv run ./hooks/agyos_guard.py PreToolUse",
+        "timeout": 10
+      }
+    ]
+  }
+}

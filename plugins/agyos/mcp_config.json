@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agyos": {
+      "command": "node",
+      "args": [
+        "./mcp/agyos-mcp.cjs"
+      ]
+    }
+  }
+}

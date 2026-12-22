@@ -1,0 +1,321 @@
+{
+  "name": "agyos",
+  "version": "4.0.0",
+  "description": "Autonomous Cognitive Operating System plugins for Antigravity CLI, Claude Code, Gemini CLI, OpenAI Codex CLI, Cursor, VS Code / GitHub Copilot, and OpenCode.",
+  "owner": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com",
+    "url": "https://github.com/krishujeniya"
+  },
+  "plugins": [
+    {
+      "name": "agyos",
+      "description": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-isolated state/memory MCP server, and instant JIT access to 2,289 archival skills, 104 roles, 148 rules, and 101 workflows.",
+      "version": "4.0.0",
+      "source": "./plugins/agyos",
+      "category": "Workflow & Governance",
+      "keywords": [
+        "agyos",
+        "cognitive-os",
+        "multi-agent",
+        "skills",
+        "tdd",
+        "evpi",
+        "mcp",
+        "governance"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Core",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos.zip",
+      "treeSha256": "d80ce6d129f134c10f66c07d67deb3da83be4229ced6d23c26a41a8625cb50c3"
+    },
+    {
+      "name": "agyos-browser",
+      "description": "Strictly headless Obscura browser MCP server (CDP, snapshot, scrape, screenshot, PDF) with zero GUI browser windows.",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-browser",
+      "category": "Browser Automation",
+      "keywords": [
+        "agyos",
+        "browser",
+        "headless",
+        "obscura",
+        "cdp",
+        "mcp"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Headless Browser (Obscura)",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-browser",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-browser.zip",
+      "treeSha256": "9f938548a719a82cf6e8b8300a2db4d4f3603de1fea5daf1af9729c039ce7111"
+    },
+    {
+      "name": "agyos-security",
+      "description": "OWASP Top 10:2025 auditing, secret hygiene, prompt-injection defense, and Strix autonomous pentesting workflow skills.",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-security",
+      "category": "Security",
+      "keywords": [
+        "agyos",
+        "security",
+        "owasp",
+        "pentest",
+        "strix",
+        "audit"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Security & Pentest",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-security",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-security.zip",
+      "treeSha256": "de29ddd6b7188bd1185ffba0871e596acd9adf1fca53858b9119296bba0a1cb4"
+    },
+    {
+      "name": "agyos-media",
+      "description": "Programmatic video editing, Manim explainers, faceless shorts, and Chopify clipping workflow skills (wrapper; zero bulky binaries bundled).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-media",
+      "category": "Media & Creative",
+      "keywords": [
+        "agyos",
+        "video",
+        "manim",
+        "chopify",
+        "shorts",
+        "media"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Media & Video Studio",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-media",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-media.zip",
+      "treeSha256": "9171f198faa4b5041777f5bfaf3fb0d561be938d204a38ab872a5a14c010092c"
+    },
+    {
+      "name": "agyos-pod-build",
+      "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-pod-build",
+      "category": "Role Packs",
+      "keywords": [
+        "agyos",
+        "pod-build",
+        "engineering",
+        "architecture",
+        "tdd",
+        "devops"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Pod: Build",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-pod-build",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-build.zip",
+      "treeSha256": "9c971d9a20f56e3c9f21e995aa962c9e3abbd2f75a5fe6ad3e0c9c4e9ec5a866"
+    },
+    {
+      "name": "agyos-pod-growth",
+      "description": "Opt-in static skill pack for pod-growth (Marketing, SEO, GEO, CRO, Content, Sales & Lead Generation).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-pod-growth",
+      "category": "Role Packs",
+      "keywords": [
+        "agyos",
+        "pod-growth",
+        "marketing",
+        "seo",
+        "cro",
+        "sales"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Pod: Growth",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-pod-growth",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-growth.zip",
+      "treeSha256": "4c44a5d5454919dffc7d6f1a50d76336d9eacfe21a768d208bd6ac2dbf908140"
+    },
+    {
+      "name": "agyos-pod-customer",
+      "description": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-pod-customer",
+      "category": "Role Packs",
+      "keywords": [
+        "agyos",
+        "pod-customer",
+        "support",
+        "onboarding",
+        "docs",
+        "retention"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Pod: Customer",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-pod-customer",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-customer.zip",
+      "treeSha256": "8857a2536e64f86c26917757bbb4eaa650a983f92371aec70d20bbd7a13e9284"
+    },
+    {
+      "name": "agyos-pod-gna",
+      "description": "Opt-in static skill pack for pod-gna (Finance, Legal, Risk, Compliance, Pricing & Executive Strategy; advisory only, R3 actions gated).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-pod-gna",
+      "category": "Role Packs",
+      "keywords": [
+        "agyos",
+        "pod-gna",
+        "finance",
+        "legal",
+        "compliance",
+        "strategy"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Pod: G&A",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-pod-gna",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-gna.zip",
+      "treeSha256": "f6fb12e40e72c73bf65564587bdfb6b505f10190f104801d58858d0f218ffc5f"
+    },
+    {
+      "name": "agyos-pod-people",
+      "description": "Opt-in static skill pack for pod-people (Hiring, Interview Rubrics, Talent Screening & L&D; human retains final authority).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-pod-people",
+      "category": "Role Packs",
+      "keywords": [
+        "agyos",
+        "pod-people",
+        "hiring",
+        "hr",
+        "interviews",
+        "rubrics"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Pod: People",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-pod-people",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-people.zip",
+      "treeSha256": "31f8790744a9ec1029944fa380e04df01f970db41330ce6ea3ea454b8d17e1cd"
+    },
+    {
+      "name": "agyos-gh",
+      "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-gh",
+      "category": "MCP Connectors",
+      "keywords": [
+        "agyos",
+        "github",
+        "mcp",
+        "pull-requests",
+        "issues"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS GitHub MCP",
+      "disabled": true,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-gh",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-gh.zip",
+      "treeSha256": "84abbdbc6f56206645d8794f0886e22a6fa7b58d074ae2eb0dddb6d923479dd8"
+    },
+    {
+      "name": "agyos-stripe",
+      "description": "Opt-in Stripe MCP connector for read-only billing inspection (disabled by default; mutations gated as R3).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-stripe",
+      "category": "MCP Connectors",
+      "keywords": [
+        "agyos",
+        "stripe",
+        "billing",
+        "mcp"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Stripe MCP",
+      "disabled": true,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-stripe",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-stripe.zip",
+      "treeSha256": "589b25ea0625c8ef266439164a8c78c9673dd559326559a421ef8d47ff5b2d59"
+    },
+    {
+      "name": "agyos-jira",
+      "description": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-jira",
+      "category": "MCP Connectors",
+      "keywords": [
+        "agyos",
+        "jira",
+        "atlassian",
+        "mcp",
+        "sprints"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Jira MCP",
+      "disabled": true,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-jira",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-jira.zip",
+      "treeSha256": "b89e70ab851b94d6ad7f21c097cbf88e9b1e3c4ed8c68a07af392b6c30519789"
+    },
+    {
+      "name": "agyos-workspace",
+      "description": "Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by default until OAuth is configured).",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-workspace",
+      "category": "MCP Connectors",
+      "keywords": [
+        "agyos",
+        "google-workspace",
+        "drive",
+        "docs",
+        "mcp"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS Google Workspace MCP",
+      "disabled": true,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-workspace",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-workspace.zip",
+      "treeSha256": "9e55cce42f46c71de301daae4984e93240e59fabdea293aba0fa5eb33fe78c8e"
+    }
+  ]
+}

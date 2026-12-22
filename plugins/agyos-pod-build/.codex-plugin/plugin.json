@@ -1,0 +1,6 @@
+{
+  "name": "agyos-pod-build",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+  "skills": "./skills/"
+}

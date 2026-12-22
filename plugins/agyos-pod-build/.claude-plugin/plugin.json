@@ -1,0 +1,21 @@
+{
+  "name": "agyos-pod-build",
+  "displayName": "AGYOS Pod: Build",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+  "author": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "pod-build",
+    "engineering",
+    "architecture",
+    "tdd",
+    "devops"
+  ]
+}

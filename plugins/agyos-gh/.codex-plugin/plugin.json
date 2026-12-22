@@ -1,0 +1,6 @@
+{
+  "name": "agyos-gh",
+  "version": "4.0.0",
+  "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+  "mcpServers": "./.mcp.json"
+}

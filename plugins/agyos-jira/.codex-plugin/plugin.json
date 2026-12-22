@@ -1,0 +1,6 @@
+{
+  "name": "agyos-jira",
+  "version": "4.0.0",
+  "description": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
+  "mcpServers": "./.mcp.json"
+}

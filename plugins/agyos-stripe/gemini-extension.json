@@ -1,0 +1,21 @@
+{
+  "name": "agyos-stripe",
+  "version": "4.0.0",
+  "description": "Opt-in Stripe MCP connector for read-only billing inspection (disabled by default; mutations gated as R3).",
+  "mcpServers": {
+    "stripe": {
+      "url": "https://mcp.stripe.com",
+      "headers": {
+        "Authorization": "Bearer ${AGY_STRIPE_MCP_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Stripe Restricted Key",
+      "description": "Stripe restricted read-only API key.",
+      "envVar": "AGY_STRIPE_MCP_KEY",
+      "sensitive": true
+    }
+  ]
+}

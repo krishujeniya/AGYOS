@@ -1,0 +1,5 @@
+{
+  "name": "agyos-security",
+  "version": "4.0.0",
+  "description": "OWASP Top 10:2025 auditing, secret hygiene, prompt-injection defense, and Strix autonomous pentesting workflow skills."
+}

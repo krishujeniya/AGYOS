@@ -16,6 +16,7 @@ Thumbs.db
 
 # Coding Agent Workspace Metadata & Local Harness Invariant
 AGENTS.md
+!plugins/**/rules/AGENTS.md
 agent.md
 agents.md
 CLAUDE.md
@@ -115,6 +116,7 @@ OLD
 
 # Skills and Agent documents in TOON format; do not commit materialized Markdown
 .agents/
+dist/plugins/
 gemini/antigravity-cli/builtin/skills/**/*.md
 gemini/antigravity-cli/builtin/skills/*.md
 gemini/antigravity-cli/builtin/agents/*.md

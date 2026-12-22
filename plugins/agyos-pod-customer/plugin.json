@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-pod-customer",
+  "displayName": "AGYOS Pod: Customer",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "pod-customer",
+    "support",
+    "onboarding",
+    "docs",
+    "retention"
+  ],
+  "suggestedPrompts": [
+    "Create a customer onboarding checklist and troubleshooting runbook",
+    "Draft release notes and API docs for this endpoint"
+  ]
+}

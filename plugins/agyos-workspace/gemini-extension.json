@@ -1,0 +1,21 @@
+{
+  "name": "agyos-workspace",
+  "version": "4.0.0",
+  "description": "Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by default until OAuth is configured).",
+  "mcpServers": {
+    "gws": {
+      "url": "https://googleworkspace.googleapis.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${AGY_WORKSPACE_OAUTH_REF}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Google Workspace OAuth Token",
+      "description": "Scoped OAuth bearer token for Google Workspace MCP.",
+      "envVar": "AGY_WORKSPACE_OAUTH_REF",
+      "sensitive": true
+    }
+  ]
+}

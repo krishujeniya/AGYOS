@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gh": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${AGY_GITHUB_MCP_PAT}"
+      }
+    }
+  }
+}

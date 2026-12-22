@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-stripe",
+  "displayName": "AGYOS Stripe MCP",
+  "version": "4.0.0",
+  "description": "Opt-in Stripe MCP connector for read-only billing inspection (disabled by default; mutations gated as R3).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "stripe",
+    "billing",
+    "mcp"
+  ],
+  "disabled": true,
+  "suggestedPrompts": [
+    "Inspect recent Stripe payouts and open disputes (read-only)"
+  ]
+}

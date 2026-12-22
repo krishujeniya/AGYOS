@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agyos": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/agyos-mcp.cjs"
+      ]
+    }
+  }
+}

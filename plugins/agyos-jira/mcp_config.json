@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "jira": {
+      "url": "https://api.atlassian.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${AGY_JIRA_MCP_TOKEN}"
+      }
+    }
+  }
+}

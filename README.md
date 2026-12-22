@@ -22,19 +22,31 @@ The system combines a Python cognitive decision kernel (`gemini/antigravity-cli/
 
 ---
 
-## One-Line Install (`~/.gemini`)
+## One-Line Plugin Install (All Coding Agents — Recommended)
 
-Sync `AGYOS/gemini/` (`config/` and `antigravity-cli/`) into `~/.gemini/` (automatically creates a timestamped backup of `~/.gemini` first):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/gemini/antigravity-cli/builtin/scripts/install.sh | bash
-```
-
-Or from a local clone:
+Install **AGYOS** as a lean, zero-bloat plugin (**~669 startup tokens**, full 2,289-skill archive paged JIT via MCP) without overwriting `~/.gemini/` or existing plugins:
 
 ```bash
-git clone https://github.com/krishujeniya/AGYOS.git && cd AGYOS && make install
+# Antigravity CLI (agy)
+agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos
+
+# Claude Code
+/plugin marketplace add krishujeniya/AGYOS
+/plugin install agyos@agyos
+
+# Gemini CLI
+gemini extensions install https://github.com/krishujeniya/AGYOS
+
+# OpenAI Codex CLI
+npx codex-marketplace add krishujeniya/AGYOS/plugins/agyos --plugin
+
+# Universal non-destructive installer (auto-detects CLI; supports Cursor, Copilot, OpenCode)
+git clone https://github.com/krishujeniya/AGYOS.git && cd AGYOS && make install-plugin
 ```
+
+Available opt-in marketplace packs (`./plugins/`): `agyos` (core, 4.0 MB), `agyos-browser`, `agyos-security`, `agyos-media`, `agyos-pod-build`, `agyos-pod-growth`, `agyos-pod-customer`, `agyos-pod-gna`, `agyos-pod-people`, `agyos-gh`, `agyos-stripe`, `agyos-jira`, `agyos-workspace`. See [`plugins/agyos/README.md`](plugins/agyos/README.md) and [`docs/plugins-catalog.json`](docs/plugins-catalog.json).
+
+> **Legacy full sync (deprecated):** `bash gemini/antigravity-cli/builtin/scripts/install.sh --legacy-full-sync` (overwrites `~/.gemini/`).
 
 ---
 

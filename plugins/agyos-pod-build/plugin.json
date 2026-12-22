@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-pod-build",
+  "displayName": "AGYOS Pod: Build",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "pod-build",
+    "engineering",
+    "architecture",
+    "tdd",
+    "devops"
+  ],
+  "suggestedPrompts": [
+    "Apply pod-build architecture and TDD skills to design a new service",
+    "Run verification-loop and systematic-debugging on this bug"
+  ]
+}

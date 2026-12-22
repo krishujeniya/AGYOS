@@ -1,0 +1,16 @@
+{
+  "name": "agyos-security",
+  "displayName": "AGYOS Security & Pentest",
+  "version": "4.0.0",
+  "description": "OWASP Top 10:2025 auditing, secret hygiene, prompt-injection defense, and Strix autonomous pentesting workflow skills.",
+  "author": "Krish Ujeniya",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "security",
+    "owasp",
+    "pentest",
+    "strix",
+    "audit"
+  ]
+}

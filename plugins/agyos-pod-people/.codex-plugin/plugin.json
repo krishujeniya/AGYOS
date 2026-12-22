@@ -1,0 +1,6 @@
+{
+  "name": "agyos-pod-people",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-people (Hiring, Interview Rubrics, Talent Screening & L&D; human retains final authority).",
+  "skills": "./skills/"
+}

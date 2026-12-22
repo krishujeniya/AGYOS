@@ -20,10 +20,10 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Verify skill sources are strictly TOON with zero SKILL.md files
+      - name: Verify archival skill sources are strictly TOON with zero SKILL.md files
         run: |
-          if git ls-files -- 'gemini/antigravity-cli/builtin/skills/**.md' '**/SKILL.md' 'SKILL.md' | grep .; then
-            echo "Error: Skill definitions must be in TOON format, not Markdown" >&2
+          if git ls-files -- 'gemini/antigravity-cli/builtin/skills/**.md' 'gemini/antigravity-cli/builtin/skills/**/SKILL.md' 'SKILL.md' | grep .; then
+            echo "Error: Archival skill definitions under gemini/ must be in TOON format, not Markdown" >&2
             exit 1
           fi
           if find gemini/antigravity-cli/builtin/skills -name '*.md' | grep .; then
@@ -152,6 +152,40 @@ jobs:
       - name: Run Council regression suite
         working-directory: gemini/antigravity-cli/builtin/scripts/council
         run: bun test
+
+  plugins:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          version: "latest"
+      - name: Verify generated plugins and catalogs match source spec
+        run: |
+          uv run --with pyyaml python scripts/build_plugins.py --check
+          uv run python scripts/validate_plugins.py
+      - name: Syntax check plugin CLI, installer, and MCP server
+        run: |
+          bash -n scripts/install-plugin.sh
+          bash -n plugins/agyos/bin/agyos
+          node --check plugins/agyos/mcp/agyos-mcp.cjs
+          node --check plugins/agyos-browser/mcp/obscura-server.cjs
+      - name: Test AGYOS plugin MCP server and safety guard
+        run: |
+          node --test plugins/agyos/tests/test_mcp.cjs
+          uv run pytest plugins/agyos/tests/test_guard.py -v
+      - name: Dry-run universal installer
+        run: |
+          HOME="$(mktemp -d)" bash scripts/install-plugin.sh --host codex --packs core,browser --dry-run
+          HOME="$(mktemp -d)" bash scripts/install-plugin.sh --host cursor --packs core --dry-run
 
 
   documentation-pages:

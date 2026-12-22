@@ -1,0 +1,6 @@
+{
+  "name": "agyos-stripe",
+  "version": "4.0.0",
+  "description": "Opt-in Stripe MCP connector for read-only billing inspection (disabled by default; mutations gated as R3).",
+  "mcpServers": "./.mcp.json"
+}

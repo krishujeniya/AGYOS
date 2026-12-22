@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-security",
+  "displayName": "AGYOS Security & Pentest",
+  "version": "4.0.0",
+  "description": "OWASP Top 10:2025 auditing, secret hygiene, prompt-injection defense, and Strix autonomous pentesting workflow skills.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "security",
+    "owasp",
+    "pentest",
+    "strix",
+    "audit"
+  ],
+  "suggestedPrompts": [
+    "Run an OWASP Top 10:2025 and prompt-injection audit on this repository",
+    "Plan a scoped Strix security scan for this API"
+  ]
+}

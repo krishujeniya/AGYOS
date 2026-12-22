@@ -1,0 +1,21 @@
+{
+  "name": "agyos-gh",
+  "version": "4.0.0",
+  "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+  "mcpServers": {
+    "gh": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${AGY_GITHUB_MCP_PAT}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "GitHub MCP PAT",
+      "description": "Fine-grained GitHub personal access token (read-only recommended unless writing issues).",
+      "envVar": "AGY_GITHUB_MCP_PAT",
+      "sensitive": true
+    }
+  ]
+}

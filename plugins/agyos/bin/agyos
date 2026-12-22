@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# agyos — Plugin-root-aware CLI dispatcher for AGYOS Core Plugin.
+# Preserves the caller's working directory and writes mutable state strictly to PLUGIN_DATA.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="${PLUGIN_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+PLUGIN_DATA="${PLUGIN_DATA:-${XDG_STATE_HOME:-$HOME/.local/state}/agyos}"
+MCP_SERVER="${PLUGIN_ROOT}/mcp/agyos-mcp.cjs"
+
+export PLUGIN_ROOT PLUGIN_DATA
+
+mcp_call() {
+  local tool="$1"
+  local args_json="${2:-{}}"
+  node -e '
+    const { handleToolCall } = require(process.argv[1]);
+    const out = handleToolCall(process.argv[2], JSON.parse(process.argv[3]));
+    console.log(JSON.stringify(out, null, 2));
+  ' "$MCP_SERVER" "$tool" "$args_json"
+}
+
+usage() {
+  cat <<'EOF'
+Usage: agyos <command> [args]
+
+Commands:
+  info                 Show plugin diagnostics and catalog counts
+  decide <task>        Pick best role, pod, and specialist skill
+  find <query>         Search all 2,289 archival skills
+  skill <name>         Fetch full archival runbook for a skill
+  role <query>         Search or inspect the 104-role matrix
+  rule <query>         Search or fetch the 148 modular rules
+  workflow <query>     Search or fetch the 101 workflows
+  state                Read active milestone/gate from PLUGIN_DATA
+  current              Read CURRENT.md from PLUGIN_DATA
+  memory get|set|list  Manage persistent memory in PLUGIN_DATA
+  checkpoint <id> [s]  Read or record milestone checkpoint
+EOF
+}
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  info|sysinfo)
+    mcp_call sysinfo '{}'
+    ;;
+  decide)
+    mcp_call decide "$(node -e 'console.log(JSON.stringify({task: process.argv.slice(1).join(" "), include_runbook: true}))' "$@")"
+    ;;
+  find)
+    mcp_call find_skill "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" "), limit: 10}))' "$@")"
+    ;;
+  skill)
+    mcp_call get_skill "$(node -e 'console.log(JSON.stringify({name: process.argv[1] || ""}))' "${1:-}")"
+    ;;
+  role)
+    mcp_call role "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" ")}))' "$@")"
+    ;;
+  rule)
+    mcp_call rule "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" "), fetch: true}))' "$@")"
+    ;;
+  workflow)
+    mcp_call workflow "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" "), fetch: true}))' "$@")"
+    ;;
+  state)
+    mcp_call state '{}'
+    ;;
+  current)
+    mcp_call current '{}'
+    ;;
+  checkpoint)
+    mcp_call checkpoint "$(node -e 'console.log(JSON.stringify({id: process.argv[1] || "", summary: process.argv.slice(2).join(" ") || undefined}))' "$@")"
+    ;;
+  memory)
+    sub="${1:-list}"
+    shift || true
+    mcp_call memory "$(node -e 'console.log(JSON.stringify({action: process.argv[1], key: process.argv[2] || "", value: process.argv.slice(3).join(" ")}))' "$sub" "$@")"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "obs": {
+      "command": "node",
+      "args": [
+        "./mcp/obscura-server.cjs"
+      ]
+    }
+  }
+}

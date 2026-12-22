@@ -7,13 +7,16 @@ BRANCH="${AGYOS_BRANCH:-main}"
 TARGET_DIR="${AGYOS_GEMINI_DIR:-$HOME/.gemini}"
 DRY_RUN=false
 BACKUP=true
+LEGACY_FULL_SYNC=false
 
 usage() {
   cat <<'EOF'
-Usage: install.sh [--target DIR] [--dry-run] [--no-backup] [--yes]
+Usage: install.sh --legacy-full-sync [--target DIR] [--dry-run] [--no-backup] [--yes]
 
-Replaces/syncs ~/.gemini/{config,antigravity-cli} with AGYOS/gemini/.
-Creates a timestamped backup of existing ~/.gemini unless --no-backup is set.
+DEPRECATED: Full ~/.gemini sync overwrites existing configs/plugins.
+Prefer non-destructive plugin install:
+  bash scripts/install-plugin.sh --host auto --packs core
+Pass --legacy-full-sync only if you explicitly want the legacy ~/.gemini copy.
 EOF
 }
 
@@ -31,6 +34,10 @@ while [[ $# -gt 0 ]]; do
       BACKUP=false
       shift
       ;;
+    --legacy-full-sync)
+      LEGACY_FULL_SYNC=true
+      shift
+      ;;
     -y|--yes)
       shift
       ;;
@@ -45,6 +52,12 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+
+if [[ "$LEGACY_FULL_SYNC" != "true" ]]; then
+  echo "DEPRECATED: install.sh overwrites ~/.gemini/. Use 'bash scripts/install-plugin.sh --host auto --packs core' instead." >&2
+  echo "Pass --legacy-full-sync explicitly to run the legacy full sync." >&2
+  exit 2
+fi
 
 TMP_CLONE=""
 cleanup() {

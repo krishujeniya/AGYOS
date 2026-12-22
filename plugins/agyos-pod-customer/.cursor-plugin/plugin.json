@@ -1,0 +1,16 @@
+{
+  "name": "agyos-pod-customer",
+  "displayName": "AGYOS Pod: Customer",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
+  "author": "Krish Ujeniya",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "pod-customer",
+    "support",
+    "onboarding",
+    "docs",
+    "retention"
+  ]
+}

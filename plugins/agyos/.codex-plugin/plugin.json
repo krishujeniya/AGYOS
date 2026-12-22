@@ -1,0 +1,7 @@
+{
+  "name": "agyos",
+  "version": "4.0.0",
+  "description": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-isolated state/memory MCP server, and instant JIT access to 2,289 archival skills, 104 roles, 148 rules, and 101 workflows.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

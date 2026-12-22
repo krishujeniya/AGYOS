@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-gh",
+  "displayName": "AGYOS GitHub MCP",
+  "version": "4.0.0",
+  "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "github",
+    "mcp",
+    "pull-requests",
+    "issues"
+  ],
+  "disabled": true,
+  "suggestedPrompts": [
+    "List open Dependabot and CodeQL alerts for this repository"
+  ]
+}

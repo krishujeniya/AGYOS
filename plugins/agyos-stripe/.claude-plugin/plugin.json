@@ -1,0 +1,27 @@
+{
+  "name": "agyos-stripe",
+  "displayName": "AGYOS Stripe MCP",
+  "version": "4.0.0",
+  "description": "Opt-in Stripe MCP connector for read-only billing inspection (disabled by default; mutations gated as R3).",
+  "author": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "stripe",
+    "billing",
+    "mcp"
+  ],
+  "userConfig": {
+    "AGY_STRIPE_MCP_KEY": {
+      "type": "string",
+      "title": "Stripe Restricted Key",
+      "description": "Stripe restricted read-only API key.",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "agyos-pod-growth",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-growth (Marketing, SEO, GEO, CRO, Content, Sales & Lead Generation).",
+  "skills": "./skills/"
+}

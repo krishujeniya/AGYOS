@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-workspace",
+  "displayName": "AGYOS Google Workspace MCP",
+  "version": "4.0.0",
+  "description": "Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by default until OAuth is configured).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "google-workspace",
+    "drive",
+    "docs",
+    "mcp"
+  ],
+  "disabled": true,
+  "suggestedPrompts": [
+    "Search Drive for specs inside AGYOS-artifacts"
+  ]
+}

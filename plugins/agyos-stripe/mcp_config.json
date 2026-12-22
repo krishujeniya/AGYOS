@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "stripe": {
+      "url": "https://mcp.stripe.com",
+      "headers": {
+        "Authorization": "Bearer ${AGY_STRIPE_MCP_KEY}"
+      }
+    }
+  }
+}

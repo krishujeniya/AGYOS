@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-browser",
+  "displayName": "AGYOS Headless Browser (Obscura)",
+  "version": "4.0.0",
+  "description": "Strictly headless Obscura browser MCP server (CDP, snapshot, scrape, screenshot, PDF) with zero GUI browser windows.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "browser",
+    "headless",
+    "obscura",
+    "cdp",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Navigate to https://agyos.pages.dev with Obscura and capture an accessibility snapshot",
+    "Verify the live site layout and export a headless screenshot"
+  ]
+}

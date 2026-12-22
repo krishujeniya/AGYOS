@@ -1,0 +1,421 @@
+{
+  "version": "4.0.0",
+  "marketplaceName": "agyos",
+  "displayName": "AGYOS Universal Plugin Marketplace",
+  "description": "Autonomous Cognitive Operating System plugins for Antigravity CLI, Claude Code, Gemini CLI, OpenAI Codex CLI, Cursor, VS Code / GitHub Copilot, and OpenCode.",
+  "owner": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com",
+    "url": "https://github.com/krishujeniya"
+  },
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "homepage": "https://agyos.pages.dev",
+  "license": "Apache-2.0",
+  "plugins": [
+    {
+      "name": "agyos",
+      "displayName": "AGYOS Core",
+      "description": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-isolated state/memory MCP server, and instant JIT access to 2,289 archival skills, 104 roles, 148 rules, and 101 workflows.",
+      "category": "Workflow & Governance",
+      "keywords": ["agyos", "cognitive-os", "multi-agent", "skills", "tdd", "evpi", "mcp", "governance"],
+      "disabled": false,
+      "hasHooks": true,
+      "hasRules": true,
+      "hasAgents": true,
+      "mcpServers": {
+        "agyos": {
+          "transport": "stdio",
+          "command": "node",
+          "args": ["./mcp/agyos-mcp.cjs"]
+        }
+      },
+      "toolNames": [
+        "state",
+        "current",
+        "graph",
+        "checkpoint",
+        "decide",
+        "find_skill",
+        "get_skill",
+        "role",
+        "rule",
+        "workflow",
+        "memory",
+        "sysinfo"
+      ],
+      "suggestedPrompts": [
+        "Run agyos-cycle to plan, build, review, and ship this feature safely",
+        "Use agyos-decide to pick the best role and specialist skill from the 2,289-skill catalog",
+        "Audit this change with agyos-review before pushing to main"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-browser",
+      "displayName": "AGYOS Headless Browser (Obscura)",
+      "description": "Strictly headless Obscura browser MCP server (CDP, snapshot, scrape, screenshot, PDF) with zero GUI browser windows.",
+      "category": "Browser Automation",
+      "keywords": ["agyos", "browser", "headless", "obscura", "cdp", "mcp"],
+      "disabled": false,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {
+        "obs": {
+          "transport": "stdio",
+          "command": "node",
+          "args": ["./mcp/obscura-server.cjs"]
+        }
+      },
+      "toolNames": [
+        "browser_navigate",
+        "browser_snapshot",
+        "browser_click",
+        "browser_fill",
+        "browser_type",
+        "browser_wait_for",
+        "browser_evaluate",
+        "browser_search",
+        "browser_screenshot",
+        "browser_pdf",
+        "browser_cdp_endpoint",
+        "browser_close"
+      ],
+      "suggestedPrompts": [
+        "Navigate to https://agyos.pages.dev with Obscura and capture an accessibility snapshot",
+        "Verify the live site layout and export a headless screenshot"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-security",
+      "displayName": "AGYOS Security & Pentest",
+      "description": "OWASP Top 10:2025 auditing, secret hygiene, prompt-injection defense, and Strix autonomous pentesting workflow skills.",
+      "category": "Security",
+      "keywords": ["agyos", "security", "owasp", "pentest", "strix", "audit"],
+      "disabled": false,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Run an OWASP Top 10:2025 and prompt-injection audit on this repository",
+        "Plan a scoped Strix security scan for this API"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-media",
+      "displayName": "AGYOS Media & Video Studio",
+      "description": "Programmatic video editing, Manim explainers, faceless shorts, and Chopify clipping workflow skills (wrapper; zero bulky binaries bundled).",
+      "category": "Media & Creative",
+      "keywords": ["agyos", "video", "manim", "chopify", "shorts", "media"],
+      "disabled": false,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Script and storyboard a 45-second technical explainer with Manim",
+        "Plan a Chopify clipping pipeline for a podcast recording"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-pod-build",
+      "displayName": "AGYOS Pod: Build",
+      "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+      "category": "Role Packs",
+      "keywords": ["agyos", "pod-build", "engineering", "architecture", "tdd", "devops"],
+      "disabled": false,
+      "pod": "pod-build",
+      "maxSkills": 16,
+      "skillHints": [
+        "clean-code",
+        "api-design",
+        "architecture-decision-records",
+        "systematic-debugging",
+        "verification-loop",
+        "e2e-testing",
+        "tdd-workflow",
+        "nextjs-best-practices",
+        "tailwind-patterns",
+        "fastapi-templates",
+        "postgres-best-practices",
+        "docker-expert",
+        "security-review",
+        "threat-modeling-expert",
+        "microservices-patterns",
+        "uv-package-manager"
+      ],
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Apply pod-build architecture and TDD skills to design a new service",
+        "Run verification-loop and systematic-debugging on this bug"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-pod-growth",
+      "displayName": "AGYOS Pod: Growth",
+      "description": "Opt-in static skill pack for pod-growth (Marketing, SEO, GEO, CRO, Content, Sales & Lead Generation).",
+      "category": "Role Packs",
+      "keywords": ["agyos", "pod-growth", "marketing", "seo", "cro", "sales"],
+      "disabled": false,
+      "pod": "pod-growth",
+      "maxSkills": 12,
+      "skillHints": [
+        "seo-audit",
+        "seo-content",
+        "copywriting",
+        "content-strategy",
+        "email-sequence",
+        "pricing-strategy",
+        "launch-strategy",
+        "competitor-alternatives",
+        "cold-email",
+        "page-cro",
+        "social-content",
+        "analytics-tracking"
+      ],
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Audit landing-page conversion and SEO structure with pod-growth skills",
+        "Draft a launch sequence and pricing page positioning"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-pod-customer",
+      "displayName": "AGYOS Pod: Customer",
+      "description": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
+      "category": "Role Packs",
+      "keywords": ["agyos", "pod-customer", "support", "onboarding", "docs", "retention"],
+      "disabled": false,
+      "pod": "pod-customer",
+      "maxSkills": 10,
+      "skillHints": [
+        "onboarding-cro",
+        "documentation-templates",
+        "customer-support",
+        "churn-prevention",
+        "api-documentation-generator",
+        "help-center",
+        "incident-response",
+        "runbook-generator",
+        "changelog-generator",
+        "release-notes"
+      ],
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Create a customer onboarding checklist and troubleshooting runbook",
+        "Draft release notes and API docs for this endpoint"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-pod-gna",
+      "displayName": "AGYOS Pod: G&A",
+      "description": "Opt-in static skill pack for pod-gna (Finance, Legal, Risk, Compliance, Pricing & Executive Strategy; advisory only, R3 actions gated).",
+      "category": "Role Packs",
+      "keywords": ["agyos", "pod-gna", "finance", "legal", "compliance", "strategy"],
+      "disabled": false,
+      "pod": "pod-gna",
+      "maxSkills": 10,
+      "skillHints": [
+        "financial-projections",
+        "market-opportunity",
+        "startup-analyst",
+        "business-case-analysis",
+        "contract-review",
+        "gdpr-data-handling",
+        "soc2-compliance",
+        "risk-assessment",
+        "cost-optimization",
+        "investor-materials"
+      ],
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Draft a financial projection model and business case analysis",
+        "Review compliance checklists for GDPR and SOC2 readiness"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-pod-people",
+      "displayName": "AGYOS Pod: People",
+      "description": "Opt-in static skill pack for pod-people (Hiring, Interview Rubrics, Talent Screening & L&D; human retains final authority).",
+      "category": "Role Packs",
+      "keywords": ["agyos", "pod-people", "hiring", "hr", "interviews", "rubrics"],
+      "disabled": false,
+      "pod": "pod-people",
+      "maxSkills": 8,
+      "skillHints": [
+        "interview-coach",
+        "hiring-rubric",
+        "job-description",
+        "resume-screening",
+        "employee-onboarding",
+        "performance-review",
+        "compensation-benchmark",
+        "learning-path"
+      ],
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Build a structured interview rubric and question packet for a Senior SWE role",
+        "Draft a 30-60-90 day engineering onboarding plan"
+      ],
+      "settings": []
+    },
+    {
+      "name": "agyos-gh",
+      "displayName": "AGYOS GitHub MCP",
+      "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+      "category": "MCP Connectors",
+      "keywords": ["agyos", "github", "mcp", "pull-requests", "issues"],
+      "disabled": true,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {
+        "gh": {
+          "transport": "streamable-http",
+          "url": "https://api.githubcopilot.com/mcp/",
+          "headers": {
+            "Authorization": "Bearer ${AGY_GITHUB_MCP_PAT}"
+          }
+        }
+      },
+      "toolNames": ["list_issues", "get_pull_request", "list_code_scanning_alerts"],
+      "suggestedPrompts": [
+        "List open Dependabot and CodeQL alerts for this repository"
+      ],
+      "settings": [
+        {
+          "name": "GitHub MCP PAT",
+          "description": "Fine-grained GitHub personal access token (read-only recommended unless writing issues).",
+          "envVar": "AGY_GITHUB_MCP_PAT",
+          "sensitive": true
+        }
+      ]
+    },
+    {
+      "name": "agyos-stripe",
+      "displayName": "AGYOS Stripe MCP",
+      "description": "Opt-in Stripe MCP connector for read-only billing inspection (disabled by default; mutations gated as R3).",
+      "category": "MCP Connectors",
+      "keywords": ["agyos", "stripe", "billing", "mcp"],
+      "disabled": true,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {
+        "stripe": {
+          "transport": "streamable-http",
+          "url": "https://mcp.stripe.com",
+          "headers": {
+            "Authorization": "Bearer ${AGY_STRIPE_MCP_KEY}"
+          }
+        }
+      },
+      "toolNames": ["list_payouts", "list_balance_transactions", "list_disputes"],
+      "suggestedPrompts": [
+        "Inspect recent Stripe payouts and open disputes (read-only)"
+      ],
+      "settings": [
+        {
+          "name": "Stripe Restricted Key",
+          "description": "Stripe restricted read-only API key.",
+          "envVar": "AGY_STRIPE_MCP_KEY",
+          "sensitive": true
+        }
+      ]
+    },
+    {
+      "name": "agyos-jira",
+      "displayName": "AGYOS Jira MCP",
+      "description": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
+      "category": "MCP Connectors",
+      "keywords": ["agyos", "jira", "atlassian", "mcp", "sprints"],
+      "disabled": true,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {
+        "jira": {
+          "transport": "streamable-http",
+          "url": "https://api.atlassian.com/mcp/",
+          "headers": {
+            "Authorization": "Bearer ${AGY_JIRA_MCP_TOKEN}"
+          }
+        }
+      },
+      "toolNames": ["list_boards", "list_sprints", "search_issues"],
+      "suggestedPrompts": [
+        "Summarize active sprint issues and blockers from Jira"
+      ],
+      "settings": [
+        {
+          "name": "Jira MCP Token",
+          "description": "Atlassian API token for scoped Jira MCP access.",
+          "envVar": "AGY_JIRA_MCP_TOKEN",
+          "sensitive": true
+        }
+      ]
+    },
+    {
+      "name": "agyos-workspace",
+      "displayName": "AGYOS Google Workspace MCP",
+      "description": "Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by default until OAuth is configured).",
+      "category": "MCP Connectors",
+      "keywords": ["agyos", "google-workspace", "drive", "docs", "mcp"],
+      "disabled": true,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {
+        "gws": {
+          "transport": "streamable-http",
+          "url": "https://googleworkspace.googleapis.com/mcp/",
+          "headers": {
+            "Authorization": "Bearer ${AGY_WORKSPACE_OAUTH_REF}"
+          }
+        }
+      },
+      "toolNames": ["search_drive", "export_doc", "list_files"],
+      "suggestedPrompts": [
+        "Search Drive for specs inside AGYOS-artifacts"
+      ],
+      "settings": [
+        {
+          "name": "Google Workspace OAuth Token",
+          "description": "Scoped OAuth bearer token for Google Workspace MCP.",
+          "envVar": "AGY_WORKSPACE_OAUTH_REF",
+          "sensitive": true
+        }
+      ]
+    }
+  ]
+}

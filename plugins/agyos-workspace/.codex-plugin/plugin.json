@@ -1,0 +1,6 @@
+{
+  "name": "agyos-workspace",
+  "version": "4.0.0",
+  "description": "Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by default until OAuth is configured).",
+  "mcpServers": "./.mcp.json"
+}

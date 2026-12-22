@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gws": {
+      "type": "http",
+      "url": "https://googleworkspace.googleapis.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${AGY_WORKSPACE_OAUTH_REF}"
+      }
+    }
+  }
+}

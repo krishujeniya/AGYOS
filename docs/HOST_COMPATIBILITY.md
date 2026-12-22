@@ -1,5 +1,9 @@
 # Host compatibility checkpoint
 
+## Plugin ecosystem checkpoint — 2026-12-22 (`agy 1.6.1`)
+
+All 13 generated plugins under `plugins/` pass `agy plugin validate <dir> --strict --json` with **0 errors and 0 warnings** (`agentPluginsSpec: true` via Agent Plugins `1.0.0` `$schema`, plus native `mcp_config.json`, root `hooks.json`, `rules/AGENTS.md`, `agents/pod-*.md`, and `skills/*/SKILL.md`). Core startup skill metadata is **≈669 tokens**; all 2,289 archival skills, 104 roles, 148 rules, and 101 workflows are paged JIT over zero-dependency MCP (`PLUGIN_DATA`-isolated).
+
 ## Current checkpoint — 2026-11-18
 
 The installed CLI reports `agy 1.5.9`. Version-scoped capability qualification matrix:

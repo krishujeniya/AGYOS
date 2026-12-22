@@ -1,0 +1,13 @@
+{
+  "name": "agyos-browser",
+  "version": "4.0.0",
+  "description": "Strictly headless Obscura browser MCP server (CDP, snapshot, scrape, screenshot, PDF) with zero GUI browser windows.",
+  "mcpServers": {
+    "obs": {
+      "command": "node",
+      "args": [
+        "mcp/obscura-server.cjs"
+      ]
+    }
+  }
+}

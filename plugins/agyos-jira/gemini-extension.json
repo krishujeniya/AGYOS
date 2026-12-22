@@ -1,0 +1,21 @@
+{
+  "name": "agyos-jira",
+  "version": "4.0.0",
+  "description": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
+  "mcpServers": {
+    "jira": {
+      "url": "https://api.atlassian.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${AGY_JIRA_MCP_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Jira MCP Token",
+      "description": "Atlassian API token for scoped Jira MCP access.",
+      "envVar": "AGY_JIRA_MCP_TOKEN",
+      "sensitive": true
+    }
+  ]
+}

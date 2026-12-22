@@ -1,0 +1,21 @@
+{
+  "name": "agyos-pod-gna",
+  "displayName": "AGYOS Pod: G&A",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-gna (Finance, Legal, Risk, Compliance, Pricing & Executive Strategy; advisory only, R3 actions gated).",
+  "author": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "pod-gna",
+    "finance",
+    "legal",
+    "compliance",
+    "strategy"
+  ]
+}

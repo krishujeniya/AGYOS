@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agyos-pod-people",
+  "displayName": "AGYOS Pod: People",
+  "version": "4.0.0",
+  "description": "Opt-in static skill pack for pod-people (Hiring, Interview Rubrics, Talent Screening & L&D; human retains final authority).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "pod-people",
+    "hiring",
+    "hr",
+    "interviews",
+    "rubrics"
+  ],
+  "suggestedPrompts": [
+    "Build a structured interview rubric and question packet for a Senior SWE role",
+    "Draft a 30-60-90 day engineering onboarding plan"
+  ]
+}
