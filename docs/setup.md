@@ -4,18 +4,18 @@ This guide details setting up the AGYOS development environment and local comman
 
 ---
 
-## One-Line Install (`~/.gemini`)
+## One-Line Plugin Install
 
-Sync `AGYOS/gemini/` (`config/` and `antigravity-cli/`) directly into `~/.gemini/` (with automatic timestamped backup):
+Install `plugins/agyos` directly (never overwrites `~/.gemini/` or existing plugins):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/krishujeniya/AGYOS/main/gemini/antigravity-cli/builtin/scripts/install.sh | bash
+agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos
 ```
 
 Or from a local clone:
 
 ```bash
-make install
+make install-plugin
 ```
 
 ---
@@ -32,7 +32,7 @@ git status
 ### 2. Python Runtime & Dependencies (`uv` Only)
 ```bash
 # Verify Python syntax across decision kernel and scripts
-uv run --with-requirements gemini/antigravity-cli/builtin/scripts/requirements.txt python -m compileall gemini/antigravity-cli/builtin/agyos_decision gemini/antigravity-cli/builtin/scripts
+uv run --with-requirements plugins/agyos/runtime/scripts/requirements.txt python -m compileall plugins/agyos/kernel/agyos_decision plugins/agyos/scripts
 ```
 
 ### 3. Static Frontend & Docs Verification

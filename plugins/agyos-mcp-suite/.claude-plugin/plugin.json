@@ -1,0 +1,24 @@
+{
+  "name": "agyos-mcp-suite",
+  "displayName": "AGYOS MCP Launcher Suite",
+  "version": "4.0.0",
+  "description": "All 14 optional local MCP launchers (AWS, Azure, Clerk, Deepnote, Docker Hub, Gemini Notebook, Google Flow, IBM, Kaggle, MongoDB, Travis, 1Password) plus interactive credential setup.",
+  "author": {
+    "name": "Krish Ujeniya",
+    "email": "100012208+krishujeniya@users.noreply.github.com"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agyos",
+    "mcp",
+    "aws",
+    "azure",
+    "mongodb",
+    "docker",
+    "notebooklm",
+    "kaggle",
+    "1password"
+  ]
+}

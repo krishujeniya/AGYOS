@@ -62,15 +62,8 @@ pnpm-debug.log*
 *.tsbuildinfo
 .turbo/
 
-# AGYOS Runtime Binaries
-gemini/antigravity-cli/bin/council-bin
-
 # AGYOS State, Snapshots & Telemetry
-gemini/antigravity-cli/builtin/state/snapshots/
-gemini/antigravity-cli/builtin/state/decisions/*.json
-gemini/antigravity-cli/builtin/state/state.json.lock
-gemini/antigravity-cli/builtin/state/telemetry/archive/
-gemini/antigravity-cli/builtin/state/checkpoints/archive/
+plugins/agyos/runtime/state/
 strix_runs/
 frontend/docs/
 frontend/catalog/
@@ -114,19 +107,6 @@ OLD/
 OLD
 /.agyos-documents-state.json
 
-# Skills and Agent documents in TOON format; do not commit materialized Markdown
+# Ignore local agent metadata & build outputs
 .agents/
 dist/plugins/
-gemini/antigravity-cli/builtin/skills/**/*.md
-gemini/antigravity-cli/builtin/skills/*.md
-gemini/antigravity-cli/builtin/agents/*.md
-gemini/antigravity-cli/builtin/rules/*.md
-!gemini/antigravity-cli/builtin/rules/00-priority-rules.md
-gemini/antigravity-cli/builtin/workflows/*.md
-gemini/config/plugins/**/*.md
-gemini/antigravity-cli/builtin/plugins/tools/**/skills/**.md
-gemini/antigravity-cli/builtin/plugins/tools/**/skills/**/*.md
-gemini/antigravity-cli/builtin/plugins/tools/video/**/SKILL.md
-gemini/antigravity-cli/builtin/plugins/tools/video/**/styles/**.md
-gemini/antigravity-cli/builtin/plugins/tools/video/**/styles/**/*.md
-gemini/antigravity-cli/builtin/plugins/tools/video/**/*.md

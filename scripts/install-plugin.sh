@@ -15,7 +15,7 @@ usage() {
 Usage: install-plugin.sh [--host HOST] [--packs LIST] [--scope user|project] [--dry-run]
 
 Hosts: auto | antigravity | claude | gemini | codex | cursor | copilot | opencode | all
-Packs: core,browser,security,media,pod-build,pod-growth,pod-customer,pod-gna,pod-people,gh,stripe,jira,workspace
+Packs: core,browser,security,media,mcp-suite,pod-build,pod-growth,pod-customer,pod-gna,pod-people,gh,stripe,jira,workspace
 EOF
 }
 

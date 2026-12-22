@@ -18,13 +18,13 @@
 
 AGYOS is an autonomous operating system and multi-agent execution kernel for AGY CLI, created and maintained by [Krish Ujeniya (`krishujeniya`)](https://github.com/krishujeniya). It is built for solopreneurs, independent operators, and autonomous agent swarms to plan, build, review, test, and ship software under strict engineering invariants.
 
-The system combines a Python cognitive decision kernel (`gemini/antigravity-cli/builtin/agyos_decision/`), a static documentation and catalog portal (`frontend/`), and a Node.js MCP state server (`gemini/antigravity-cli/mcp/state-server.cjs`) with an enterprise organization of 104 operational roles across 12 departments, 2,289 TOON-native skills across 103 role packs, 109 agent definitions, 148 modular rules, and an automated 7-step cycle (`Think -> Plan -> Build -> Review -> Test -> Ship -> Reflect`).
+The system packages a Python cognitive decision kernel (`plugins/agyos/kernel/agyos_decision/`), a static documentation and catalog portal (`frontend/`), and a zero-dependency Node.js MCP server (`plugins/agyos/mcp/agyos-mcp.cjs`) with an enterprise organization of 104 operational roles across 12 departments, 2,289 archival skills (+ 1,038 helper scripts/assets), 5 operational pods, 148 modular rules, 101 workflows, and an automated 7-step cycle (`Think -> Plan -> Build -> Review -> Test -> Ship -> Reflect`).
 
 ---
 
 ## One-Line Plugin Install (All Coding Agents — Recommended)
 
-Install **AGYOS** as a lean, zero-bloat plugin (**~669 startup tokens**, full 2,289-skill archive paged JIT via MCP) without overwriting `~/.gemini/` or existing plugins:
+Install **AGYOS** as a standalone, zero-bloat plugin (**~669 startup tokens**, full 2,289-skill archive + 1,038 helper scripts paged JIT via MCP, all 38 `agyos` CLI commands) without overwriting `~/.gemini/` or existing plugins:
 
 ```bash
 # Antigravity CLI (agy)
@@ -44,9 +44,7 @@ npx codex-marketplace add krishujeniya/AGYOS/plugins/agyos --plugin
 git clone https://github.com/krishujeniya/AGYOS.git && cd AGYOS && make install-plugin
 ```
 
-Available opt-in marketplace packs (`./plugins/`): `agyos` (core, 4.0 MB), `agyos-browser`, `agyos-security`, `agyos-media`, `agyos-pod-build`, `agyos-pod-growth`, `agyos-pod-customer`, `agyos-pod-gna`, `agyos-pod-people`, `agyos-gh`, `agyos-stripe`, `agyos-jira`, `agyos-workspace`. See [`plugins/agyos/README.md`](plugins/agyos/README.md) and [`docs/plugins-catalog.json`](docs/plugins-catalog.json).
-
-> **Legacy full sync (deprecated):** `bash gemini/antigravity-cli/builtin/scripts/install.sh --legacy-full-sync` (overwrites `~/.gemini/`).
+Available opt-in marketplace packs (`./plugins/`): `agyos` (core), `agyos-browser`, `agyos-security`, `agyos-media`, `agyos-mcp-suite`, `agyos-pod-build`, `agyos-pod-growth`, `agyos-pod-customer`, `agyos-pod-gna`, `agyos-pod-people`, `agyos-gh`, `agyos-stripe`, `agyos-jira`, `agyos-workspace`. See [`plugins/agyos/README.md`](plugins/agyos/README.md) and [`docs/plugins-catalog.json`](docs/plugins-catalog.json).
 
 ---
 
@@ -110,11 +108,11 @@ flowchart TD
 
 | Component | Path | Responsibility |
 |:---|:---|:---|
-| **Decision Kernel** | `gemini/antigravity-cli/builtin/agyos_decision/` | Intent compilation, Howard 1966 EVPI, 104-role matrix, TOON codec/compiler, and 7-step cycle |
-| **CLI Dispatcher** | `gemini/antigravity-cli/bin/agyos` | Unified CLI entry point across routing, TOON skills, verification, and lifecycle |
-| **MCP Daemon** | `gemini/antigravity-cli/mcp/state-server.cjs` | Zero-dependency stdio JSON-RPC 2.0 server exposing state, memory, and TOON skill search |
+| **Decision Kernel** | `plugins/agyos/kernel/agyos_decision/` | Intent compilation, Howard 1966 EVPI, 104-role matrix, TOON codec/compiler, and 7-step cycle |
+| **CLI Dispatcher** | `plugins/agyos/bin/agyos` | Unified CLI entry point across routing, TOON skills, verification, and lifecycle |
+| **MCP Daemon** | `plugins/agyos/mcp/agyos-mcp.cjs` | Zero-dependency stdio JSON-RPC 2.0 server exposing state, memory, and TOON skill search |
 | **Frontend Portal** | `frontend/` | Static documentation portal, skill catalog UI, and SEO files (`sitemap.xml`, `robots.txt`, `llms.txt`) |
-| **Scripts & CI** | `gemini/antigravity-cli/builtin/scripts/` | Site/catalog builders, TOON validators, security scanners, benchmarks, and state-store tests |
+| **Scripts & CI** | `plugins/agyos/runtime/scripts/` | Site/catalog builders, TOON validators, security scanners, benchmarks, and state-store tests |
 | **Deployment** | `deploy/` | Docker containerization manifests (`deploy/docker/`) alongside root `wrangler.jsonc` |
 
 ---
@@ -127,7 +125,7 @@ flowchart TD
 4. **Review:** Independent Checker audit for code quality, secret leakage, OWASP Top 10 vulnerabilities, and git hygiene.
 5. **Test:** Remote static and integration verification via GitHub Actions (`ci.yml`).
 6. **Ship:** Delivery to the single `main` branch under verified author identity after passing all gates.
-7. **Reflect:** Logs structured handoffs, updates `gemini/antigravity-cli/builtin/state/CURRENT.md` and milestone checkpoints, and records durable memory.
+7. **Reflect:** Logs structured handoffs, updates `PLUGIN_DATA/CURRENT.md` and milestone checkpoints, and records durable memory.
 
 ---
 
@@ -159,8 +157,8 @@ AGYOS models an enterprise organization partitioned into 12 functional departmen
 - [Developer Setup](docs/setup.md) — Prerequisites (`uv`, Node 22+), local loadless checks, and `Makefile` targets
 - [System Architecture](docs/ARCHITECTURE.md) — 6-layer cognitive architecture, 5 pods, 104 roles, and EVPI/Saga controls
 - [Skill Routing](docs/SKILL_ROUTING.md) — Discovery contract across the 2,289 TOON skills
-- [Rules & Standards](docs/RULES.md) — Modular rule library (`gemini/antigravity-cli/builtin/rules/`) and precedence
-- [Native Workflows](docs/NATIVE_WORKFLOWS.md) — Background multi-agent workflow scripts (`gemini/antigravity-cli/builtin/workflows/`)
+- [Rules & Standards](docs/RULES.md) — Modular rule library (`plugins/agyos/data/rules-archive.json.gz/`) and precedence
+- [Native Workflows](docs/NATIVE_WORKFLOWS.md) — Background multi-agent workflow scripts (`plugins/agyos/data/workflows-archive.json.gz/`)
 - [Operations Runbook](docs/OPERATIONS_RUNBOOK.md) — SLOs, vault setup, compaction, and disaster recovery
 - [Host Compatibility](docs/HOST_COMPATIBILITY.md) — Qualified interfaces and host verification limits
 - [Deployment Guide](docs/deployment.md) — Cloudflare Pages (`agyos.pages.dev`) and Docker deployment

@@ -1,1 +1,0 @@
-../../../taste-application/scripts/taste/frames.py

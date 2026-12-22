@@ -63,7 +63,7 @@ docker run -d --restart unless-stopped -p 8080:8080 ghcr.io/krishujeniya/agyos:l
 Deploy static documentation to Cloudflare Pages and configure edge bindings via Wrangler CLI:
 ```bash
 # Build and deploy frontend directory to Cloudflare Pages
-uv run --with mistune python gemini/antigravity-cli/builtin/scripts/build_docs_site.py --out frontend --base /
+uv run --with mistune python scripts/build_docs_site.py --out frontend --base /
 wrangler pages deploy frontend --project-name=agyos
 
 # Verify D1 and KV bindings status

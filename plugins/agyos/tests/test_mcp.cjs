@@ -50,10 +50,14 @@ test('MCP sysinfo, find_skill, get_skill, and decide work offline over 2,289 ski
       { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'sysinfo', arguments: {} } },
       { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'find_skill', arguments: { query: 'security review', limit: 3 } } },
       { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'decide', arguments: { task: 'audit fastapi auth security', include_runbook: true } } },
+      { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'pipeline', arguments: { goal: 'ship auth endpoint', complexity: 3 } } },
+      { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'workspace_state', arguments: { action: 'status' } } },
     ]);
     const info = JSON.parse(replies[0].result.content[0].text);
     assert.equal(info.counts.skills, 2289);
     assert.equal(info.counts.roles, 104);
+    assert.equal(info.tools, 14);
+    assert.equal(info.hasSkillAssetsArchive, true);
     assert.equal(info.pluginRootIsolated, true);
 
     const found = JSON.parse(replies[1].result.content[0].text);
@@ -62,6 +66,13 @@ test('MCP sysinfo, find_skill, get_skill, and decide work offline over 2,289 ski
     const decided = JSON.parse(replies[2].result.content[0].text);
     assert.equal(decided.execution_status, 'runbook_returned');
     assert.ok(decided.runbook.length > 0);
+
+    const pipe = JSON.parse(replies[3].result.content[0].text);
+    assert.equal(pipe.mode, 'full-sop');
+    assert.equal(pipe.steps.length, 7);
+
+    const ws = JSON.parse(replies[4].result.content[0].text);
+    assert.equal(ws.storage, tmp);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

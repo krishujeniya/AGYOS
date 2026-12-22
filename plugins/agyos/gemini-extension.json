@@ -10,6 +10,5 @@
         "mcp/agyos-mcp.cjs"
       ]
     }
-  },
-  "hooks": "./.claude-plugin/hooks.json"
+  }
 }

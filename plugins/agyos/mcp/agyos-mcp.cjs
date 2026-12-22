@@ -256,6 +256,29 @@ const TOOLS = [
     description: 'Return AGYOS plugin runtime diagnostics (counts, paths, isolation status).',
     inputSchema: { type: 'object', properties: {}, required: [] },
   },
+  {
+    name: 'pipeline',
+    description: 'Return the 7-step AGYOS autonomous cycle and 5-gate SOP execution plan for a goal.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        goal: { type: 'string', description: 'Goal or task objective.' },
+        complexity: { type: 'integer', description: 'Estimated complexity (1-5, default 3).' },
+      },
+      required: ['goal'],
+    },
+  },
+  {
+    name: 'workspace_state',
+    description: 'Read transactional workspace status, revision, and checkpoints from PLUGIN_DATA.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['status', 'checkpoints'] },
+      },
+      required: [],
+    },
+  },
 ];
 
 function handleToolCall(name, args = {}) {
@@ -378,7 +401,47 @@ function handleToolCall(name, args = {}) {
           rules: getRulesIndex().length,
           workflows: getWorkflowsIndex().length,
         },
+        hasSkillAssetsArchive: fs.existsSync(path.join(DATA_DIR, 'skills-assets.tar.gz')),
         tools: TOOLS.length,
+      };
+    }
+    case 'pipeline': {
+      const goal = String(args.goal || '').trim();
+      if (!goal) throw new Error('goal is required');
+      const complexity = Math.min(5, Math.max(1, Number(args.complexity) || 3));
+      const fastPath = complexity <= 2;
+      const gates = fastPath ? ['IMPLEMENT', 'VERIFY'] : ['UNDERSTAND', 'ANALYZE', 'PLAN', 'IMPLEMENT', 'VERIFY'];
+      const roleHit = scoreEntries(getRolesIndex(), goal, ['id', 'title', 'dept', 'pod', 'mandate'])[0];
+      const skillHit = scoreEntries(getSkillsIndex(), goal, ['n', 'r', 'd'])[0];
+      return {
+        goal,
+        complexity,
+        mode: fastPath ? 'fast-path' : 'full-sop',
+        gates,
+        steps: ['Think', 'Plan', 'Build', 'Review', 'Test', 'Ship', 'Reflect'],
+        lead_pod: roleHit ? roleHit.item.pod : 'pod-build',
+        lead_role: roleHit ? roleHit.item.id : 'role-staff-engineer',
+        primary_skill: skillHit ? skillHit.item.n : null,
+      };
+    }
+    case 'workspace_state': {
+      const action = args.action || 'status';
+      const cpDir = safeStatePath('checkpoints');
+      const checkpoints = fs.existsSync(cpDir)
+        ? fs.readdirSync(cpDir).filter((f) => f.endsWith('.json')).sort()
+        : [];
+      if (action === 'checkpoints') return { checkpoints, storage: PLUGIN_DATA };
+      const st = readJsonFile(safeStatePath('state.json'), {
+        gate: 'UNDERSTAND',
+        milestone: 'unset',
+        iteration: 0,
+        revision: 0,
+      });
+      return {
+        ...st,
+        sqliteExists: fs.existsSync(safeStatePath('workspace-state.db')),
+        checkpointsCount: checkpoints.length,
+        storage: PLUGIN_DATA,
       };
     }
     default:

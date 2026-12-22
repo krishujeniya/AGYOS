@@ -1,2 +1,0 @@
-mode: "100644"
-header: "---\nname: azure-monitor-opentelemetry-ts\ndescription: \"Auto-instrument Node.js applications with distributed tracing, metrics, and logs.\"\nrisk: unknown\nsource: community\ndate_added: \"2026-02-27\"\nprompt-source: prompt.toon\n---\n"

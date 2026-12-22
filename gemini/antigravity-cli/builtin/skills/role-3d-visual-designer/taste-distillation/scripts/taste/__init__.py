@@ -1,1 +1,0 @@
-../../../taste-application/scripts/taste/__init__.py

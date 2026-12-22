@@ -124,6 +124,24 @@
       "settings": []
     },
     {
+      "name": "agyos-mcp-suite",
+      "displayName": "AGYOS MCP Launcher Suite",
+      "description": "All 14 optional local MCP launchers (AWS, Azure, Clerk, Deepnote, Docker Hub, Gemini Notebook, Google Flow, IBM, Kaggle, MongoDB, Travis, 1Password) plus interactive credential setup.",
+      "category": "MCP Connectors",
+      "keywords": ["agyos", "mcp", "aws", "azure", "mongodb", "docker", "notebooklm", "kaggle", "1password"],
+      "disabled": false,
+      "hasHooks": false,
+      "hasRules": false,
+      "hasAgents": false,
+      "mcpServers": {},
+      "toolNames": [],
+      "suggestedPrompts": [
+        "Walk me through setting up AWS, MongoDB, and Gemini Notebook MCP launchers securely",
+        "Check which external MCP launchers are available in agyos-mcp-suite"
+      ],
+      "settings": []
+    },
+    {
       "name": "agyos-pod-build",
       "displayName": "AGYOS Pod: Build",
       "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",

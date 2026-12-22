@@ -1,18 +1,55 @@
 #!/usr/bin/env bash
-# agyos — Plugin-root-aware CLI dispatcher for AGYOS Core Plugin.
-# Preserves the caller's working directory and writes mutable state strictly to PLUGIN_DATA.
+# agyos — Standalone Plugin CLI Dispatcher (Full 38-Command Parity).
+# Preserves caller's working directory; stores mutable state strictly in PLUGIN_DATA.
+# Auto-discovers installed sibling plugins (agyos-browser, agyos-security, agyos-media, agyos-mcp-suite).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_ROOT="${PLUGIN_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 PLUGIN_DATA="${PLUGIN_DATA:-${XDG_STATE_HOME:-$HOME/.local/state}/agyos}"
 MCP_SERVER="${PLUGIN_ROOT}/mcp/agyos-mcp.cjs"
+KERNEL_DIR="${PLUGIN_ROOT}/kernel"
+RUNTIME_DIR="${PLUGIN_ROOT}/runtime"
+SCRIPTS_DIR="${RUNTIME_DIR}/scripts"
 
 export PLUGIN_ROOT PLUGIN_DATA
+export PYTHONPATH="${KERNEL_DIR}:${PYTHONPATH:-}"
+
+run_py() {
+  if command -v uv >/dev/null 2>&1; then
+    uv run python "$@"
+  else
+    python3 "$@"
+  fi
+}
+
+find_sibling_plugin() {
+  local sib="$1"
+  for base in "$(dirname "$PLUGIN_ROOT")" "$HOME/.gemini/config/plugins" "$HOME/.claude/plugins" "$HOME/.codex/plugins"; do
+    if [[ -d "${base}/${sib}" ]]; then
+      echo "${base}/${sib}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+require_sibling() {
+  local sib="$1"
+  local found
+  if found="$(find_sibling_plugin "$sib")"; then
+    echo "$found"
+    return 0
+  fi
+  echo "Optional plugin '${sib}' is not installed. Install with:" >&2
+  echo "  agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/${sib}" >&2
+  return 1
+}
 
 mcp_call() {
   local tool="$1"
-  local args_json="${2:-{}}"
+  local args_json="${2-}"
+  if [[ -z "$args_json" ]]; then args_json='{}'; fi
   node -e '
     const { handleToolCall } = require(process.argv[1]);
     const out = handleToolCall(process.argv[2], JSON.parse(process.argv[3]));
@@ -22,20 +59,57 @@ mcp_call() {
 
 usage() {
   cat <<'EOF'
-Usage: agyos <command> [args]
+Usage: agyos <command> [arguments]
 
-Commands:
-  info                 Show plugin diagnostics and catalog counts
-  decide <task>        Pick best role, pod, and specialist skill
-  find <query>         Search all 2,289 archival skills
-  skill <name>         Fetch full archival runbook for a skill
-  role <query>         Search or inspect the 104-role matrix
-  rule <query>         Search or fetch the 148 modular rules
-  workflow <query>     Search or fetch the 101 workflows
-  state                Read active milestone/gate from PLUGIN_DATA
-  current              Read CURRENT.md from PLUGIN_DATA
-  memory get|set|list  Manage persistent memory in PLUGIN_DATA
-  checkpoint <id> [s]  Read or record milestone checkpoint
+Core & Catalog:
+  info | sysinfo          Plugin diagnostics & catalog counts (2,289 skills, 1,038 assets, 104 roles)
+  decide <task>           Select best role, pod, and specialist skill (+ runbook)
+  find | search <query>   Search all 2,289 archival skills
+  skill <name> [--with-assets]  Fetch archival runbook (and optionally extract helper scripts to PLUGIN_DATA)
+  roles [--dept d]        List/filter the 104-role enterprise matrix
+  role <id|query>         Inspect role profile, mandate & skills
+  rule <query>            Search/fetch the 148 modular engineering rules
+  workflow <query>        Search/fetch the 101 workflows
+  query <prompt>          Optimize prompt (role, skills, EVPI, model routing)
+  intent <prompt>         Compile intent to TaskContract + EVPI gate
+  cached-prompt <prompt>  Generate KV-cache-aligned prompt split
+  toon-agent <role>       Compile role into TOON card
+  toon-skill <skill>      Compile skill into TOON card
+  toon-skills <role>      List role skills in TOON format
+  toon <subcmd>           TOON codec helper
+  client-interview <q>    Working Backwards discovery interview
+
+State, Memory & Lifecycle:
+  init                    Initialize AGYOS state in PLUGIN_DATA
+  verify                  Run static verification checks
+  state | status          Inspect active gate, milestone, revision
+  gate <name>             Transition gate (UNDERSTAND|ANALYZE|PLAN|IMPLEMENT|VERIFY)
+  compact                 Compact active state & CURRENT.md
+  fast                    Fast-path trivial edit (complexity <= 2)
+  mem | memory <act> ...  Persistent key/value memory (get|set|list)
+  checkpoint <id> [sum]   Read or write milestone checkpoint
+  workspace <cmd> ...     ACID SQLite workspace state (status|transact|project|restore|replay)
+  rollback                Revert active milestone snapshot
+  diagnostics             Export redacted diagnostics bundle
+  ondemand | use          On-demand subsystem activation
+  prune                   Prune stale local state entries
+
+Governance, Security & Execution:
+  benchmark               Run A/B architecture routing benchmark
+  canary                  Run pre-release canary launch gate
+  privacy-audit           Audit local plaintext data & encryption limits
+  model-route <task>      Model & thinking-level routing decision
+  secure <cmd> ...        AES-256-GCM / X25519 private vault / envelope CLI
+  council <args>          Multi-model deliberation via Agent Council (bun)
+  cycle <goal>            7-step autonomous cycle (Think->Plan->Build->Review->Test->Ship->Reflect)
+  e2e <task>              Autonomous end-to-end lifecycle pipeline
+
+Sibling Plugin Tools (auto-discovered):
+  obscura | browser       Headless Obscura browser (agyos-browser)
+  strix | pentest         Strix security scanning (agyos-security)
+  video                   Video Studio pipeline (agyos-media)
+  chopify                 Headless AI video clipper (agyos-media)
+  gemini-notebook|nlm     Gemini Notebook MCP launcher (agyos-mcp-suite)
 EOF
 }
 
@@ -46,14 +120,45 @@ case "$cmd" in
   info|sysinfo)
     mcp_call sysinfo '{}'
     ;;
-  decide)
+  decide|decision)
     mcp_call decide "$(node -e 'console.log(JSON.stringify({task: process.argv.slice(1).join(" "), include_runbook: true}))' "$@")"
     ;;
-  find)
+  find|search)
     mcp_call find_skill "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" "), limit: 10}))' "$@")"
     ;;
   skill)
-    mcp_call get_skill "$(node -e 'console.log(JSON.stringify({name: process.argv[1] || ""}))' "${1:-}")"
+    target="${1:-}"
+    shift || true
+    with_assets=false
+    if [[ "${1:-}" == "--with-assets" ]]; then with_assets=true; fi
+    mcp_call get_skill "$(node -e 'console.log(JSON.stringify({name: process.argv[1]}))' "$target")"
+    if [[ "$with_assets" == "true" && -n "$target" ]]; then
+      dest="${PLUGIN_DATA}/skills-assets"
+      mkdir -p "$dest"
+      uv run python -c '
+import sys, tarfile
+from pathlib import Path
+archive, target, dest = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]).resolve()
+if not archive.is_file():
+    sys.exit("skills-assets.tar.gz not found")
+count = 0
+with tarfile.open(archive, "r:gz") as tf:
+    for m in tf.getmembers():
+        parts = m.name.split("/")
+        if len(parts) >= 3 and parts[1] == target and m.isfile():
+            out = (dest / m.name).resolve()
+            if not str(out).startswith(str(dest) + "/"):
+                continue
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with tf.extractfile(m) as src:
+                out.write_bytes(src.read())
+            count += 1
+print(f"Extracted {count} helper asset(s) for {target} into {dest}")
+' "${PLUGIN_ROOT}/data/skills-assets.tar.gz" "$target" "$dest" >&2
+    fi
+    ;;
+  roles)
+    mcp_call role "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" ") || "pod-"}))' "$@")"
     ;;
   role)
     mcp_call role "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" ")}))' "$@")"
@@ -64,7 +169,7 @@ case "$cmd" in
   workflow)
     mcp_call workflow "$(node -e 'console.log(JSON.stringify({query: process.argv.slice(1).join(" "), fetch: true}))' "$@")"
     ;;
-  state)
+  state|status)
     mcp_call state '{}'
     ;;
   current)
@@ -73,10 +178,119 @@ case "$cmd" in
   checkpoint)
     mcp_call checkpoint "$(node -e 'console.log(JSON.stringify({id: process.argv[1] || "", summary: process.argv.slice(2).join(" ") || undefined}))' "$@")"
     ;;
-  memory)
+  mem|memory)
     sub="${1:-list}"
     shift || true
     mcp_call memory "$(node -e 'console.log(JSON.stringify({action: process.argv[1], key: process.argv[2] || "", value: process.argv.slice(3).join(" ")}))' "$sub" "$@")"
+    ;;
+  gate)
+    bash "${SCRIPT_DIR}/state.sh" gate "$@"
+    ;;
+  compact)
+    bash "${SCRIPT_DIR}/compact.sh" "$@"
+    ;;
+  fast)
+    mcp_call pipeline "$(node -e 'console.log(JSON.stringify({goal: process.argv.slice(1).join(" ") || "trivial edit", complexity: 1}))' "$@")"
+    ;;
+  init)
+    bash "${SCRIPTS_DIR}/agyos-init.sh" "$@"
+    ;;
+  verify)
+    bash "${SCRIPTS_DIR}/agyos-verify.sh" "$@"
+    ;;
+  benchmark)
+    run_py "${SCRIPTS_DIR}/ab_compare_benchmark.py" "$@"
+    ;;
+  canary)
+    run_py "${SCRIPTS_DIR}/canary_launch_gate.py" "$@"
+    ;;
+  query|optimize-query)
+    run_py "${SCRIPTS_DIR}/agyos-decision.py" "$@"
+    ;;
+  intent)
+    run_py -c 'import json, sys; from agyos_decision.intent_compiler import compile_intent; print(json.dumps(compile_intent(" ".join(sys.argv[1:])).__dict__, default=str, indent=2))' "$@"
+    ;;
+  cached-prompt)
+    run_py -c 'import json, sys; from agyos_decision.query_optimizer import optimize_query; print(json.dumps(optimize_query(" ".join(sys.argv[1:])), default=str, indent=2))' "$@"
+    ;;
+  toon-agent|xml-agent|xml_agent)
+    run_py -c 'import sys; from agyos_decision.toon_compiler import compile_role_toon; print(compile_role_toon(sys.argv[1]))' "${1:-role-staff-engineer}"
+    ;;
+  toon-skill|xml-skill|xml_skill)
+    run_py -c 'import sys; from agyos_decision.toon_compiler import compile_skill_toon; print(compile_skill_toon(sys.argv[1]))' "${1:-}"
+    ;;
+  toon-skills)
+    run_py -c 'import json, sys; from agyos_decision.roles import get_all_skills_for_role; print(json.dumps(get_all_skills_for_role(sys.argv[1]), indent=2))' "${1:-role-staff-engineer}"
+    ;;
+  toon)
+    run_py "${SCRIPTS_DIR}/lint_toon.py" "$@"
+    ;;
+  client-interview)
+    run_py -c 'import json, sys; from agyos_decision.sdlc import run_discovery_interview; print(json.dumps(run_discovery_interview(" ".join(sys.argv[1:])), default=str, indent=2))' "$@"
+    ;;
+  privacy-audit)
+    run_py "${SCRIPTS_DIR}/agyos-privacy-audit.py" "$@"
+    ;;
+  model-route|route-model)
+    run_py -c 'import json, sys; from agyos_decision.model_router import ModelRouter; print(json.dumps(ModelRouter().route(" ".join(sys.argv[1:])), default=str, indent=2))' "$@"
+    ;;
+  secure)
+    if [[ "${1:-}" == "vault" ]]; then
+      shift
+      exec node "${RUNTIME_DIR}/agyos-runtime/private-vault-cli.cjs" "$@"
+    fi
+    exec node "${RUNTIME_DIR}/agyos-runtime/secure-envelope.cjs" "$@"
+    ;;
+  rollback)
+    bash "${SCRIPT_DIR}/rollback.sh" "$@"
+    ;;
+  council)
+    exec bun run "${RUNTIME_DIR}/council/src/council.ts" "$@"
+    ;;
+  cycle|auto-cycle)
+    exec uv run python "${SCRIPTS_DIR}/agyos_cycle.py" "$@"
+    ;;
+  e2e|auto|run|pipeline)
+    if [[ $# -eq 0 ]]; then
+      mcp_call pipeline '{"goal": "overview"}'
+    else
+      exec uv run python "${SCRIPTS_DIR}/agyos_e2e.py" "$@"
+    fi
+    ;;
+  workspace)
+    exec node "${SCRIPT_DIR}/workspace-state.cjs" "$@"
+    ;;
+  diagnostics)
+    run_py "${SCRIPTS_DIR}/export_diagnostics.py" "$@"
+    ;;
+  ondemand)
+    run_py "${SCRIPTS_DIR}/agy_ondemand.py" "$@"
+    ;;
+  use)
+    run_py "${SCRIPTS_DIR}/agy_ondemand.py" activate "$@"
+    ;;
+  prune)
+    exec uv run python "${SCRIPTS_DIR}/prune_sessions.py" "$@"
+    ;;
+  obscura|browser)
+    sib="$(require_sibling agyos-browser)"
+    PLUGIN_ROOT="$sib" exec bash "${sib}/bin/obscura" "$@"
+    ;;
+  strix|pentest)
+    sib="$(require_sibling agyos-security)"
+    PLUGIN_ROOT="$sib" exec uv run python "${sib}/scripts/strix_runner.py" "$@"
+    ;;
+  video)
+    sib="$(require_sibling agyos-media)"
+    PLUGIN_ROOT="$sib" run_py "${sib}/scripts/video_pipeline.py" "$@"
+    ;;
+  chopify)
+    sib="$(require_sibling agyos-media)"
+    PLUGIN_ROOT="$sib" exec bash "${sib}/bin/chopify" "$@"
+    ;;
+  gemini-notebook|notebooklm|nlm)
+    sib="$(require_sibling agyos-mcp-suite)"
+    PLUGIN_ROOT="$sib" exec bash "${sib}/launchers/gemini-notebook-mcp.sh" "$@"
     ;;
   help|-h|--help)
     usage

@@ -32,7 +32,7 @@
       "disabled": false,
       "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos",
       "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos.zip",
-      "treeSha256": "d80ce6d129f134c10f66c07d67deb3da83be4229ced6d23c26a41a8625cb50c3"
+      "treeSha256": "6d32c3492a5d83c6a6fa624f7e30c321981bd9a971d842d0e28ed1ddee3a5b28"
     },
     {
       "name": "agyos-browser",
@@ -56,7 +56,7 @@
       "disabled": false,
       "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-browser",
       "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-browser.zip",
-      "treeSha256": "9f938548a719a82cf6e8b8300a2db4d4f3603de1fea5daf1af9729c039ce7111"
+      "treeSha256": "0aed249a293f1c6d33dc693db1645407d0deffca187f611b983314c70cc5659e"
     },
     {
       "name": "agyos-security",
@@ -80,7 +80,7 @@
       "disabled": false,
       "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-security",
       "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-security.zip",
-      "treeSha256": "de29ddd6b7188bd1185ffba0871e596acd9adf1fca53858b9119296bba0a1cb4"
+      "treeSha256": "2b96c375d0f29dc7ea6eacfd31a47f32a585b9986daba9013818a859f6f267ee"
     },
     {
       "name": "agyos-media",
@@ -104,7 +104,34 @@
       "disabled": false,
       "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-media",
       "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-media.zip",
-      "treeSha256": "9171f198faa4b5041777f5bfaf3fb0d561be938d204a38ab872a5a14c010092c"
+      "treeSha256": "1fdd7691188248258ff349a45931f8e7536b73c3f642d30cbf6b19707b44af3c"
+    },
+    {
+      "name": "agyos-mcp-suite",
+      "description": "All 14 optional local MCP launchers (AWS, Azure, Clerk, Deepnote, Docker Hub, Gemini Notebook, Google Flow, IBM, Kaggle, MongoDB, Travis, 1Password) plus interactive credential setup.",
+      "version": "4.0.0",
+      "source": "./plugins/agyos-mcp-suite",
+      "category": "MCP Connectors",
+      "keywords": [
+        "agyos",
+        "mcp",
+        "aws",
+        "azure",
+        "mongodb",
+        "docker",
+        "notebooklm",
+        "kaggle",
+        "1password"
+      ],
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Krish Ujeniya"
+      },
+      "displayName": "AGYOS MCP Launcher Suite",
+      "disabled": false,
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-mcp-suite",
+      "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-mcp-suite.zip",
+      "treeSha256": "daa99448c81e61029f3e8f147f056e7c419bb4fd4d983d7f45ed4d169e27eb0a"
     },
     {
       "name": "agyos-pod-build",

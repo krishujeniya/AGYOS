@@ -3,14 +3,14 @@ FROM python:3.12.9-slim-bookworm@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903
 
 WORKDIR /app
 RUN python -m pip install --no-cache-dir 'mistune==3.2.1'
-COPY gemini/antigravity-cli/builtin/scripts/build_docs_site.py gemini/antigravity-cli/builtin/scripts/
-COPY gemini/antigravity-cli/builtin/scripts/site_templates/ gemini/antigravity-cli/builtin/scripts/site_templates/
+COPY scripts/build_docs_site.py scripts/
+COPY scripts/site_templates/ scripts/site_templates/
 COPY README.md ./
 COPY .github/SECURITY.md .github/SECURITY.md
 COPY docs/ docs/
 COPY assets/ assets/
 COPY frontend/ frontend/
-RUN python gemini/antigravity-cli/builtin/scripts/build_docs_site.py --out /public --base /
+RUN python scripts/build_docs_site.py --out /public --base /
 
 FROM python:3.12.9-slim-bookworm@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44 AS runner
 

@@ -15,4 +15,4 @@ This directory contains the canonical vector branding assets for AGYOS.
 
 ## Plugin Logos
 
-Each of the AGYOS plugins in `gemini/plugins/*/assets/logo.svg` contains an optimized SVG logo derived from the master vector specification.
+Each of the AGYOS plugins in `plugins/*/assets/logo.svg` contains an optimized SVG logo derived from the master vector specification.

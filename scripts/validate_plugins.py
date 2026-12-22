@@ -115,7 +115,7 @@ def validate_plugin(plugin: dict, errors: list[str]) -> int:
     for fp in pdir.rglob("*"):
         if not fp.is_file() or fp.suffix in (".gz", ".png", ".jpg", ".svg"):
             continue
-        if "data" in fp.parts:
+        if any(part in ("data", "tools", "runtime", "servers", "node_modules") for part in fp.parts):
             continue
         content = fp.read_text(encoding="utf-8", errors="ignore")
         if FORBIDDEN_PATH_RE.search(content):

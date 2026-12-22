@@ -19,5 +19,5 @@ Maintain these repository invariants at all times:
 
 5. **Repository Layout**:
    - Root files strictly restricted to: `.editorconfig`, `.gitignore`, `CHANGELOG.md`, `LICENSE`, `Makefile`, `README.md`, `wrangler.jsonc`.
-   - Core subsystems reside under `.github/`, `assets/`, `deploy/`, `docs/`, `frontend/`, and `gemini/`.
+   - Core subsystems reside under `.github/`, `assets/`, `deploy/`, `docs/`, `frontend/`, `plugins/`, and `scripts/`.
    - Never place stray files in root.

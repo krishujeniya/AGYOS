@@ -1,2 +1,0 @@
-mode: "100644"
-header: "---\nname: apify-brand-reputation-monitoring\ndescription: \"Scrape reviews, ratings, and brand mentions from multiple platforms using Apify Actors.\"\nrisk: unknown\nsource: community\nprompt-source: prompt.toon\n---\n"
