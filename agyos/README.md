@@ -13,10 +13,10 @@ Works across **Antigravity CLI (`agy`)**, **Claude Code**, **Gemini CLI**, **Ope
 
 ## Install
 
-- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos`
+- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos`
 - **Claude Code:** `/plugin marketplace add krishujeniya/AGYOS` then `/plugin install agyos@agyos`
 - **Gemini CLI:** `gemini extensions install https://github.com/krishujeniya/AGYOS`
-- **Codex CLI:** `npx codex-marketplace add krishujeniya/AGYOS/plugins/agyos --plugin`
+- **Codex CLI:** `npx codex-marketplace add krishujeniya/AGYOS/agyos --plugin`
 - **Universal installer:** `bash scripts/install-plugin.sh --host auto --packs core`
 
 ## Coexistence Matrix

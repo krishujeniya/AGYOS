@@ -12,4 +12,4 @@ documents[10]:
   - docs/HOST_COMPATIBILITY.md, compatibility, Host compatibility, Guides, Qualified CLI interfaces and unverified host limits.
   - docs/deployment.md, deployment, Deployment guide, Guides, Cloudflare Pages (agyos.pages.dev) and Docker deployment procedures.
   - .github/SECURITY.md, security, Security policy, Project, "Vulnerability reporting, E2EE CLI scope, and trust boundaries."
-exclude[16]: AGENTS.md, GEMINI.md, TRACKER.md, AI_HANDOFF.md, docs/prompts.md, gemini/, .agents/, skills/, state/, rules/, agents/, plugins/, workflows/, skill-sources/, .env, skills-by-role/
+exclude[17]: AGENTS.md, GEMINI.md, TRACKER.md, AI_HANDOFF.md, docs/prompts.md, gemini/, agyos/, .agents/, skills/, state/, rules/, agents/, plugins/, workflows/, skill-sources/, .env, skills-by-role/

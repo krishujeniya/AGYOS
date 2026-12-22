@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = REPO_ROOT / "scripts" / "plugin-spec.json"
-PLUGINS_DIR = REPO_ROOT / "plugins"
+PLUGINS_DIR = REPO_ROOT
 
 NAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
 FORBIDDEN_PATH_RE = re.compile(r"(/home/ai\b|/Users/[A-Za-z0-9_.-]+)")
@@ -158,9 +158,10 @@ def main() -> int:
     errors: list[str] = []
     core_tokens = 0
 
-    plugin_dirs = sorted(p.name for p in PLUGINS_DIR.iterdir() if p.is_dir())
-    if plugin_dirs != ["agyos"]:
-        errors.append(f"Expected strictly ['agyos'] under plugins/, found {plugin_dirs}")
+    if (REPO_ROOT / "plugins").exists():
+        errors.append("Legacy plugins/ directory must not exist; agyos/ lives at repo root")
+    if not (REPO_ROOT / "agyos").is_dir():
+        errors.append("Missing root agyos/ directory")
 
     for plugin in spec["plugins"]:
         toks = validate_plugin(plugin, errors)

@@ -6,10 +6,10 @@ This guide details setting up the AGYOS development environment and local comman
 
 ## One-Line Plugin Install
 
-Install `plugins/agyos` directly (never overwrites `~/.gemini/` or existing plugins):
+Install `agyos` directly (never overwrites `~/.gemini/` or existing plugins):
 
 ```bash
-agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos
+agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos
 ```
 
 Or from a local clone:
@@ -32,7 +32,7 @@ git status
 ### 2. Python Runtime & Dependencies (`uv` Only)
 ```bash
 # Verify Python syntax across decision kernel and scripts
-uv run --with-requirements plugins/agyos/runtime/scripts/requirements.txt python -m compileall plugins/agyos/kernel/agyos_decision plugins/agyos/scripts
+uv run --with-requirements agyos/runtime/scripts/requirements.txt python -m compileall agyos/kernel/agyos_decision agyos/scripts
 ```
 
 ### 3. Static Frontend & Docs Verification

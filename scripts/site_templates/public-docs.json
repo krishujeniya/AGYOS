@@ -13,5 +13,5 @@
     {"source":"docs/deployment.md","slug":"deployment","title":"Deployment guide","category":"Guides","description":"Cloudflare Pages (agyos.pages.dev) and Docker deployment procedures."},
     {"source":".github/SECURITY.md","slug":"security","title":"Security policy","category":"Project","description":"Vulnerability reporting, E2EE CLI scope, and trust boundaries."}
   ],
-  "exclude": ["AGENTS.md","GEMINI.md","TRACKER.md","AI_HANDOFF.md","docs/prompts.md","gemini/",".agents/","skills/","state/","rules/","agents/","plugins/","workflows/","skill-sources/",".env","skills-by-role/"]
+  "exclude": ["AGENTS.md","GEMINI.md","TRACKER.md","AI_HANDOFF.md","docs/prompts.md","gemini/","agyos/",".agents/","skills/","state/","rules/","agents/","plugins/","workflows/","skill-sources/",".env","skills-by-role/"]
 }

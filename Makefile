@@ -23,15 +23,15 @@ dev: build
 
 test: plugins-check
 	@echo "Running AGYOS plugin tests..."
-	node --test plugins/agyos/tests/test_mcp.cjs
-	uv run python -m unittest plugins/agyos/tests/test_guard.py -v
+	node --test agyos/tests/test_mcp.cjs
+	uv run python -m unittest agyos/tests/test_guard.py -v
 
 typecheck:
 	@echo "Checking Python and JS syntax..."
-	uv run python -m compileall plugins/agyos/kernel scripts
+	uv run python -m compileall agyos/kernel scripts
 	node --check frontend/site.js
-	node --check plugins/agyos/mcp/agyos-mcp.cjs
-	node --check plugins/agyos-browser/mcp/obscura-server.cjs
+	node --check agyos/mcp/agyos-mcp.cjs
+	node --check agyos-browser/mcp/obscura-server.cjs
 
 lint:
 	@echo "Linting repository hygiene..."
@@ -51,8 +51,8 @@ plugins-check:
 
 plugins-pack: plugins-check
 	@mkdir -p dist/plugins
-	@for d in plugins/*; do name="$$(basename "$$d")"; (cd plugins && zip -qr "../dist/plugins/$$name.zip" "$$name" -x "*/tests/*" "*/__pycache__/*"); done
-	@echo "Packed plugins into dist/plugins/"
+	zip -qrX dist/agyos.zip agyos -x "*/tests/*" "*/__pycache__/*"
+	@echo "Packed agyos.zip into dist/plugins/"
 
 install-plugin:
 	bash scripts/install-plugin.sh --host auto --packs core

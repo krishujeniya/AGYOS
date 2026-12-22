@@ -47,7 +47,7 @@ install_antigravity() {
     return 0
   fi
   for name in "${PLUGIN_NAMES[@]}"; do
-    run_cmd agy plugin install "$REPO_ROOT/plugins/$name"
+    run_cmd agy plugin install "$REPO_ROOT/$name"
   done
 }
 
@@ -79,7 +79,7 @@ install_skills_copy() {
   local label="$1"
   local dest_root="$2"
   for name in "${PLUGIN_NAMES[@]}"; do
-    local src="$REPO_ROOT/plugins/$name/skills"
+    local src="$REPO_ROOT/$name/skills"
     if [[ ! -d "$src" ]]; then continue; fi
     if [[ "$DRY_RUN" == "true" ]]; then
       echo "[dry-run] ($label) copy $src/* -> $dest_root/"

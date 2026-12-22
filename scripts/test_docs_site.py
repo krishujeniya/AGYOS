@@ -32,7 +32,7 @@ def main():
     assert any('architecture' in x['content'].lower() for x in index), 'Index does not contain document content'
     for item in inventory['published']:
         source = item['source']
-        assert not source.startswith(('gemini/', '.agents/', 'skills/', 'state/', 'rules/', 'agents/', 'plugins/', 'workflows/', 'skill-sources/', 'docs/references/')), source
+        assert not source.startswith(('gemini/', 'agyos/', '.agents/', 'skills/', 'state/', 'rules/', 'agents/', 'plugins/', 'workflows/', 'skill-sources/', 'docs/references/')), source
         assert source not in inventory['excluded'], 'Excluded source published: '+source
         url = item['url']
         assert url.startswith(args.base+'docs/')

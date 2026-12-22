@@ -1,7 +1,7 @@
 # OpenAI Codex CLI Setup
 
 ```bash
-npx codex-marketplace add krishujeniya/AGYOS/plugins/agyos --plugin
+npx codex-marketplace add krishujeniya/AGYOS/agyos --plugin
 ```
 
 Or copy skills into `~/.codex/skills` with:

@@ -4,7 +4,7 @@ Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_M
 
 ## Install
 
-- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-jira`
+- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos-jira`
 - **Claude Code:** `/plugin marketplace add krishujeniya/AGYOS` then `/plugin install agyos-jira@agyos`
 - **Universal script:** `bash scripts/install-plugin.sh --host auto --packs jira`
 

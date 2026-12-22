@@ -22,23 +22,23 @@ preserved. No paid calls or global runtime installation are required.
 
 ## Implementation and checks
 
-Shared parsing lives in `plugins/agyos/kernel/agyos_decision/catalog.py`; routing lives in
-`plugins/agyos/kernel/agyos_decision/skills_router.py`. `plugins/agyos/runtime/scripts/agyos-decision.py`, `plugins/agyos/bin/agyos`, and
-`plugins/agyos/mcp/agyos-mcp.cjs` expose the same decision pipeline. Catalog generators read
+Shared parsing lives in `agyos/kernel/agyos_decision/catalog.py`; routing lives in
+`agyos/kernel/agyos_decision/skills_router.py`. `agyos/runtime/scripts/agyos-decision.py`, `agyos/bin/agyos`, and
+`agyos/mcp/agyos-mcp.cjs` expose the same decision pipeline. Catalog generators read
 the same metadata. Adapter checks, catalog generation, tests, and syntax checks
 run in GitHub Actions only. CI uploads generated indexes as
 `agyos-skill-catalog-generated` so a reviewed branch can receive them without a
 local build.
 
-GitHub Actions runs both catalog generators (`plugins/agyos/runtime/scripts/build_tiered_skills_manifest.py` and `scripts/build_docs_data.py`), TOON catalog validation (`node plugins/agyos/runtime/agyos-runtime/ci/check-toon-prompts.mjs`), the Python and Node suites, and shell/Python syntax checks.
+GitHub Actions runs both catalog generators (`agyos/runtime/scripts/build_tiered_skills_manifest.py` and `scripts/build_docs_data.py`), TOON catalog validation (`node agyos/runtime/agyos-runtime/ci/check-toon-prompts.mjs`), the Python and Node suites, and shell/Python syntax checks.
 Download `agyos-skill-catalog-generated` from the matching Actions run when
 generated files need to be updated. Run full catalog generation and test suites in GitHub Actions.
 
 ## Operating contract
 
-Use `plugins/agyos/bin/agyos decide "<task>" --json --runbook`, or MCP `agyos_decision` with
+Use `agyos/bin/agyos decide "<task>" --json --runbook`, or MCP `agyos_decision` with
 `include_runbook: true`. Without the option, read `runbook_path` with the host's
-file reader or use `plugins/agyos/bin/agyos skill <primary_skill>`. Runbook references are
+file reader or use `agyos/bin/agyos skill <primary_skill>`. Runbook references are
 relative to `PLUGIN_ROOT`, even when the CLI is started elsewhere.
 
 Scores and `confidence` are deterministic matching heuristics, not calibrated
@@ -66,7 +66,7 @@ hooks remain separate; no undocumented hook response fields are introduced.
 
 ## Verified update, 2026-11-05 (historical baseline)
 
-> Note: Since this baseline check, the catalog expanded to `2,289` TOON skills across `103` role packs (`plugins/agyos/data/skills-index.json`, `docs/skills-data.json`) and `148` modular rules (`plugins/agyos/data/rules-archive.json.gz/`).
+> Note: Since this baseline check, the catalog expanded to `2,289` TOON skills across `103` role packs (`agyos/data/skills-index.json`, `docs/skills-data.json`) and `148` modular rules (`agyos/data/rules-archive.json.gz/`).
 
 - 75 Python tests passed, including 17 routing/catalog tests and real local CLI/MCP integration.
 - 59 council tests and 51 host verification checks passed.
@@ -81,6 +81,6 @@ hooks remain separate; no undocumented hook response fields are introduced.
 | --- | --- | --- |
 | Probability and fixed fast-path claims | Heuristic matching and explicit risk-aware complexity | Describe implemented behavior accurately. |
 | Selection shown without instructions | CLI/MCP optionally return the runbook | Make the next required action available. |
-| Specialist names copied as commands | Catalog entries use `plugins/agyos/bin/agyos skill <id>` | Give every entry a working local inspection command. |
+| Specialist names copied as commands | Catalog entries use `agyos/bin/agyos skill <id>` | Give every entry a working local inspection command. |
 
 The pre-commit assertion counter was also fixed to accept zero matches while still blocking assertion removal; two staged Git fixture regressions passed.

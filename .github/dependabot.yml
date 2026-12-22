@@ -25,7 +25,7 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: "npm"
-    directory: "/plugins/agyos/extensions/mcp-suite/servers/1password-mcp"
+    directory: "/agyos/extensions/mcp-suite/servers/1password-mcp"
     schedule:
       interval: "weekly"
     commit-message:
@@ -33,7 +33,7 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: "npm"
-    directory: "/plugins/agyos/extensions/mcp-suite/servers/mcp-travis"
+    directory: "/agyos/extensions/mcp-suite/servers/mcp-travis"
     schedule:
       interval: "weekly"
     commit-message:

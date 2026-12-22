@@ -16,7 +16,7 @@ Thumbs.db
 
 # Coding Agent Workspace Metadata & Local Harness Invariant
 AGENTS.md
-!plugins/**/rules/AGENTS.md
+!agyos/rules/AGENTS.md
 agent.md
 agents.md
 CLAUDE.md
@@ -63,7 +63,7 @@ pnpm-debug.log*
 .turbo/
 
 # AGYOS State, Snapshots & Telemetry
-plugins/agyos/runtime/state/
+agyos/runtime/state/
 strix_runs/
 frontend/docs/
 frontend/catalog/

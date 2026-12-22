@@ -41,9 +41,9 @@ body:
     attributes:
       label: Target Component
       options:
-        - "CLI & Developer Tooling (plugins/agyos/bin/agyos)"
-        - "Decision & Router Engine (plugins/agyos/kernel/agyos_decision)"
-        - "MCP State Server & Runtime (plugins/agyos/mcp)"
+        - "CLI & Developer Tooling (agyos/bin/agyos)"
+        - "Decision & Router Engine (agyos/kernel/agyos_decision)"
+        - "MCP State Server & Runtime (agyos/mcp)"
         - "Roles & Skills Catalog"
         - "Autonomous 7-Step Cycle"
         - "Static Docs Portal (frontend/)"

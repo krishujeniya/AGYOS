@@ -2,18 +2,18 @@
   "name": "agyos",
   "version": "4.0.0",
   "description": "All-in-one AGYOS plugin: 18 skills, 5 operational pod agents, 12 slash commands, fail-closed R3 safety hooks, 2 local MCP servers (agyos + Obscura headless browser), 38 CLI commands, and bundled extensions (Strix, Video Studio, Chopify, 14 MCP launchers, 5 pod packs, 4 connector templates, 2,289 archival skills + 1,038 assets).",
-  "contextFileName": "plugins/agyos/rules/AGENTS.md",
+  "contextFileName": "agyos/rules/AGENTS.md",
   "mcpServers": {
     "agyos": {
       "command": "node",
       "args": [
-        "plugins/agyos/mcp/agyos-mcp.cjs"
+        "agyos/mcp/agyos-mcp.cjs"
       ]
     },
     "obs": {
       "command": "node",
       "args": [
-        "plugins/agyos/extensions/browser/mcp/obscura-server.cjs"
+        "agyos/extensions/browser/mcp/obscura-server.cjs"
       ]
     }
   }

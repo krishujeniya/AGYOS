@@ -4,7 +4,7 @@ Opt-in Google Workspace MCP connector scoped to AGYOS artifacts (disabled by def
 
 ## Install
 
-- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-workspace`
+- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos-workspace`
 - **Claude Code:** `/plugin marketplace add krishujeniya/AGYOS` then `/plugin install agyos-workspace@agyos`
 - **Universal script:** `bash scripts/install-plugin.sh --host auto --packs workspace`
 

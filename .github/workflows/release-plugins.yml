@@ -24,13 +24,10 @@ jobs:
         run: |
           uv run --with pyyaml python scripts/build_plugins.py --check
           uv run python scripts/validate_plugins.py
-      - name: Build plugin zip archives and SHA256SUMS
+      - name: Build plugin zip archive and SHA256SUMS
         run: |
           mkdir -p dist/plugins
-          for d in plugins/*; do
-            name="$(basename "$d")"
-            (cd plugins && zip -qrX "../dist/plugins/${name}.zip" "$name" -x "*/tests/*" "*/__pycache__/*")
-          done
+          zip -qrX dist/plugins/agyos.zip agyos -x "*/tests/*" "*/__pycache__/*"
           (cd dist/plugins && sha256sum *.zip > SHA256SUMS.txt)
       - name: Upload release archives artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

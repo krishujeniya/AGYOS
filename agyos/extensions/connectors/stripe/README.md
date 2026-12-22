@@ -4,7 +4,7 @@ Opt-in Stripe MCP connector for read-only billing inspection (disabled by defaul
 
 ## Install
 
-- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-stripe`
+- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos-stripe`
 - **Claude Code:** `/plugin marketplace add krishujeniya/AGYOS` then `/plugin install agyos-stripe@agyos`
 - **Universal script:** `bash scripts/install-plugin.sh --host auto --packs stripe`
 

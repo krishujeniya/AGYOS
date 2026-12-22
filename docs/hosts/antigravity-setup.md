@@ -1,7 +1,7 @@
 # Antigravity CLI Setup (`agy`)
 
 ```bash
-agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos
+agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos
 agy plugin list --json
 ```
 
@@ -9,5 +9,5 @@ Optional sibling plugins: `agyos-browser`, `agyos-security`, `agyos-media`, `agy
 
 Validate any plugin locally:
 ```bash
-agy plugin validate plugins/agyos --strict --json
+agy plugin validate agyos --strict --json
 ```

@@ -4,7 +4,7 @@ Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT
 
 ## Install
 
-- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos-gh`
+- **Antigravity CLI:** `agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos-gh`
 - **Claude Code:** `/plugin marketplace add krishujeniya/AGYOS` then `/plugin install agyos-gh@agyos`
 - **Universal script:** `bash scripts/install-plugin.sh --host auto --packs gh`
 

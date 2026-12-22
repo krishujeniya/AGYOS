@@ -1,6 +1,6 @@
 # AGYOS CLI Reference (38 Commands)
 
-All commands run from `plugins/agyos/bin/agyos`, preserve the caller's working directory, and store mutable state strictly in `PLUGIN_DATA` (`~/.local/state/agyos`).
+All commands run from `agyos/bin/agyos`, preserve the caller's working directory, and store mutable state strictly in `PLUGIN_DATA` (`~/.local/state/agyos`).
 
 | Group | Commands |
 | :--- | :--- |

@@ -12,7 +12,7 @@
       "name": "agyos",
       "description": "All-in-one AGYOS plugin: 18 skills, 5 operational pod agents, 12 slash commands, fail-closed R3 safety hooks, 2 local MCP servers (agyos + Obscura headless browser), 38 CLI commands, and bundled extensions (Strix, Video Studio, Chopify, 14 MCP launchers, 5 pod packs, 4 connector templates, 2,289 archival skills + 1,038 assets).",
       "version": "4.0.0",
-      "source": "./plugins/agyos",
+      "source": "./agyos",
       "category": "Workflow & Governance",
       "keywords": [
         "agyos",
@@ -33,9 +33,9 @@
       },
       "displayName": "AGYOS",
       "disabled": false,
-      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos",
+      "githubUrl": "https://github.com/krishujeniya/AGYOS/tree/main/agyos",
       "archiveUrl": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos.zip",
-      "treeSha256": "e68658df7854833ea7113ea5e5389a24dc57d2160034c7cb645664a8fb1c4f59"
+      "treeSha256": "dd86a8516636195e5104a37ed793b2b58c8fc477226586762561381538932b8f"
     }
   ]
 }

@@ -176,7 +176,7 @@ def _render_ascii_diagram(code: str) -> str | None:
         return (
             '<div class="arch-flowchart doc-flowchart" aria-label="AGYOS Operational Kernel Topology">'
             '<div class="flow-subgraph"><div class="subgraph-header"><span class="subgraph-num">KERNEL</span>'
-            '<h3>AGYOS Operational Kernel</h3><span class="subgraph-sub">plugins/agyos/bin/agyos</span></div>'
+            '<h3>AGYOS Operational Kernel</h3><span class="subgraph-sub">agyos/bin/agyos</span></div>'
             '<div class="subgraph-cards triple-grid">'
             '<div class="flow-card"><span class="card-kicker">Routing</span><strong>Decision Engine</strong><p><code>skills_router.py</code> &amp; <code>model_router.py</code></p></div>'
             '<div class="flow-card"><span class="card-kicker">Syscall Bus</span><strong>FastMCP Daemon</strong><p><code>state-server.cjs</code> (stdio JSON-RPC)</p></div>'
@@ -384,7 +384,7 @@ def _json_ld(title: str, description: str, canonical: str, page_class: str) -> s
             'description': 'Install AGYOS as a standalone plugin across Antigravity, Claude Code, Gemini CLI, Codex, Cursor, Copilot, and OpenCode.',
             'author': {'@id': person_id},
             'step': [
-                {'@type': 'HowToStep', 'position': 1, 'name': 'Install AGYOS Plugin', 'text': 'Run agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos', 'url': canonical},
+                {'@type': 'HowToStep', 'position': 1, 'name': 'Install AGYOS Plugin', 'text': 'Run agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos', 'url': canonical},
                 {'@type': 'HowToStep', 'position': 2, 'name': 'Check prerequisites', 'text': 'Verify uv, Python 3.12, and Node.js 22+ are available.', 'url': canonical},
                 {'@type': 'HowToStep', 'position': 3, 'name': 'Run loadless checks', 'text': 'Run make check or make verify to validate local AGYOS contracts.', 'url': canonical},
             ],
@@ -415,7 +415,7 @@ def _json_ld(title: str, description: str, canonical: str, page_class: str) -> s
                     'name': 'How do you install AGYOS?',
                     'acceptedAnswer': {
                         '@type': 'Answer',
-                        'text': 'Run agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/plugins/agyos or clone https://github.com/krishujeniya/AGYOS and run make install-plugin.',
+                        'text': 'Run agy plugin install https://github.com/krishujeniya/AGYOS/tree/main/agyos or clone https://github.com/krishujeniya/AGYOS and run make install-plugin.',
                     },
                 },
                 {

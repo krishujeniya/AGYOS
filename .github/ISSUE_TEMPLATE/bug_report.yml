@@ -21,7 +21,7 @@ body:
       label: Steps to Reproduce
       description: Clear steps to reproduce the issue.
       placeholder: |
-        1. Run `plugins/agyos/bin/agyos decide ""`
+        1. Run `agyos/bin/agyos decide ""`
         2. Observe exception output
     validations:
       required: true
@@ -45,9 +45,9 @@ body:
     attributes:
       label: Component Affected
       options:
-        - "CLI (plugins/agyos/bin/agyos)"
-        - "AGYOS Decision Kernel (plugins/agyos/kernel/agyos_decision)"
-        - "MCP State Server (plugins/agyos/mcp/agyos-mcp.cjs)"
+        - "CLI (agyos/bin/agyos)"
+        - "AGYOS Decision Kernel (agyos/kernel/agyos_decision)"
+        - "MCP State Server (agyos/mcp/agyos-mcp.cjs)"
         - "Skills Catalog (2,289 Skills)"
         - "104-Role Matrix"
         - "Static Docs Portal (frontend/)"

@@ -14,7 +14,7 @@ from pathlib import Path
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1] / "plugins" / "agyos" / "runtime"
+ROOT = Path(__file__).resolve().parents[1] / "agyos" / "runtime"
 
 ALLOWED_LICENSES = {
     "MIT",

@@ -23,7 +23,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = REPO_ROOT / "scripts" / "plugin-spec.json"
-PLUGINS_DIR = REPO_ROOT / "plugins"
+PLUGINS_DIR = REPO_ROOT
 CORE_DIR = PLUGINS_DIR / "agyos"
 DATA_DIR = CORE_DIR / "data"
 LOGO_SRC = REPO_ROOT / "assets" / "logo.svg"
@@ -108,7 +108,7 @@ def verify_archives() -> None:
     assert len(wf_idx) == len(wf_arc) and len(wf_idx) >= 100, f"Workflows mismatch: {len(wf_idx)}/{len(wf_arc)}"
 
     assets_tar = DATA_DIR / "skills-assets.tar.gz"
-    assert assets_tar.is_file(), "Missing plugins/agyos/data/skills-assets.tar.gz"
+    assert assets_tar.is_file(), "Missing agyos/data/skills-assets.tar.gz"
     with tarfile.open(assets_tar, "r:gz") as tf:
         asset_count = sum(1 for m in tf.getmembers() if m.isfile())
     assert asset_count >= 1000, f"Expected >=1000 skill helper assets, got {asset_count}"
@@ -335,7 +335,7 @@ def emit_plugin_readme(spec: dict[str, Any], plugin: dict[str, Any], check: bool
         f"# {plugin['displayName']} (`{name}`)\n\n"
         f"{plugin['description']}\n\n"
         f"## Install\n\n"
-        f"- **Antigravity CLI:** `agy plugin install {repo}/tree/main/plugins/{name}`\n"
+        f"- **Antigravity CLI:** `agy plugin install {repo}/tree/main/{name}`\n"
         f"- **Claude Code:** `/plugin marketplace add krishujeniya/AGYOS` then `/plugin install {name}@agyos`\n"
         f"- **Universal script:** `bash scripts/install-plugin.sh --host auto --packs {name.removeprefix('agyos-') if name != 'agyos' else 'core'}`\n\n"
         f"## License\n\n"
@@ -400,7 +400,7 @@ def _list_plugin_files_for_hash(pdir: Path) -> list[Path]:
 def emit_marketplaces(spec: dict[str, Any], check: bool) -> None:
     entries_antigravity, entries_portal, entries_claude, entries_codex, entries_cursor = [], [], [], [], []
     for p in spec["plugins"]:
-        source = f"./plugins/{p['name']}"
+        source = f"./{p['name']}"
         pdir = PLUGINS_DIR / p["name"]
         h = hashlib.sha256()
         for fp in _list_plugin_files_for_hash(pdir):
@@ -421,7 +421,7 @@ def emit_marketplaces(spec: dict[str, Any], check: bool) -> None:
             **base,
             "displayName": p["displayName"],
             "disabled": bool(p.get("disabled", False)),
-            "githubUrl": f"{spec['repository']}/tree/main/plugins/{p['name']}",
+            "githubUrl": f"{spec['repository']}/tree/main/{p['name']}",
             "archiveUrl": f"{spec['repository']}/releases/download/v{spec['version']}/{p['name']}.zip",
             "treeSha256": tree_sha256,
         })
@@ -462,7 +462,7 @@ def emit_marketplaces(spec: dict[str, Any], check: bool) -> None:
     write_text(REPO_ROOT / ".codex-plugin" / "marketplace.json", canonical_json({"name": spec["marketplaceName"], "version": spec["version"], "description": spec["description"], "owner": {"name": spec["owner"]["name"]}, "plugins": entries_codex}), check)
     write_text(REPO_ROOT / ".cursor-plugin" / "marketplace.json", canonical_json({"name": spec["marketplaceName"], "plugins": entries_cursor}), check)
     core_plugin = next(p for p in spec["plugins"] if p["name"] == "agyos")
-    write_text(REPO_ROOT / "gemini-extension.json", canonical_json(build_gemini_extension(spec, core_plugin, root_prefix="plugins/agyos/")), check)
+    write_text(REPO_ROOT / "gemini-extension.json", canonical_json(build_gemini_extension(spec, core_plugin, root_prefix="agyos/")), check)
 
 
 def main() -> int:
@@ -507,7 +507,7 @@ def main() -> int:
         print("OK: All generated plugins and marketplace catalogs are in sync.")
         return 0
 
-    print(f"Built {len(spec['plugins'])} plugins from plugins/agyos/data/ (roles={len(roles_mod.list_roles())})")
+    print(f"Built {len(spec['plugins'])} plugin(s) from agyos/data/ (roles={len(roles_mod.list_roles())})")
     return 0
 
 

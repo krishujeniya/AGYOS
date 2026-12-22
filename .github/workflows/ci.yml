@@ -29,13 +29,13 @@ jobs:
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           version: "latest"
-      - name: Verify single unified plugins/agyos folder (zero gemini/ directory)
+      - name: Verify single root agyos/ folder (zero plugins/ or gemini/ directory)
         run: |
           test ! -e gemini
-          test "$(ls -1 plugins | wc -l)" -eq 1
-          test -d plugins/agyos
+          test ! -e plugins
+          test -d agyos
           for ext in browser security media mcp-suite pods connectors; do
-            test -d "plugins/agyos/extensions/${ext}"
+            test -d "agyos/extensions/${ext}"
           done
       - name: Verify generated plugins, archives, and catalogs match source spec
         run: |
@@ -44,22 +44,22 @@ jobs:
       - name: Syntax check all plugin CLIs, launchers, and MCP servers
         run: |
           bash -n scripts/install-plugin.sh
-          bash -n plugins/agyos/bin/*.sh plugins/agyos/bin/agyos
-          bash -n plugins/agyos/extensions/browser/bin/obscura plugins/agyos/extensions/browser/mcp/obscura-mcp.sh
-          bash -n plugins/agyos/extensions/media/bin/chopify
-          bash -n plugins/agyos/extensions/mcp-suite/launchers/*.sh
-          node --check plugins/agyos/mcp/agyos-mcp.cjs
-          node --check plugins/agyos/extensions/browser/mcp/obscura-server.cjs
-          node --check plugins/agyos/bin/workspace-state.cjs
+          bash -n agyos/bin/*.sh agyos/bin/agyos
+          bash -n agyos/extensions/browser/bin/obscura agyos/extensions/browser/mcp/obscura-mcp.sh
+          bash -n agyos/extensions/media/bin/chopify
+          bash -n agyos/extensions/mcp-suite/launchers/*.sh
+          node --check agyos/mcp/agyos-mcp.cjs
+          node --check agyos/extensions/browser/mcp/obscura-server.cjs
+          node --check agyos/bin/workspace-state.cjs
       - name: Test AGYOS plugin MCP server (14 tools) and safety guard
         run: |
-          node --test plugins/agyos/tests/test_mcp.cjs
-          uv run python -m unittest plugins/agyos/tests/test_guard.py -v
+          node --test agyos/tests/test_mcp.cjs
+          uv run python -m unittest agyos/tests/test_guard.py -v
       - name: Verify standalone no-repo-clone plugin install & CLI parity
         run: |
           ISOLATED="$(mktemp -d)"
           PDATA="$(mktemp -d)"
-          cp -r plugins/agyos "$ISOLATED/agyos"
+          cp -r agyos "$ISOLATED/agyos"
           PLUGIN_ROOT="$ISOLATED/agyos" PLUGIN_DATA="$PDATA" bash "$ISOLATED/agyos/bin/agyos" info
           PLUGIN_ROOT="$ISOLATED/agyos" PLUGIN_DATA="$PDATA" bash "$ISOLATED/agyos/bin/agyos" decide "audit fastapi auth"
           PLUGIN_ROOT="$ISOLATED/agyos" PLUGIN_DATA="$PDATA" bash "$ISOLATED/agyos/bin/agyos" skill mobile-design --with-assets >/dev/null
@@ -89,9 +89,9 @@ jobs:
         with:
           version: "latest"
       - name: Install pinned state-store runtime dependencies
-        run: npm ci --prefix plugins/agyos/runtime/agyos-runtime --ignore-scripts --no-audit --no-fund
+        run: npm ci --prefix agyos/runtime/agyos-runtime --ignore-scripts --no-audit --no-fund
       - name: Validate Python syntax across kernel and scripts
-        run: uv run python -m compileall plugins/agyos/kernel scripts
+        run: uv run python -m compileall agyos/kernel scripts
       - name: Generate and audit SBOM license compliance
         run: uv run python scripts/generate_sbom.py --check --output "$RUNNER_TEMP/sbom.json"
       - name: Upload Software Bill of Materials (SBOM)
@@ -104,8 +104,8 @@ jobs:
           retention-days: 7
       - name: Verify state-store & vault modules load cleanly
         run: |
-          node -e "require('./plugins/agyos/runtime/agyos-runtime/lib/state-store'); console.log('state-store OK')"
-          node -e "require('./plugins/agyos/runtime/agyos-runtime/lib/private-vault.cjs'); console.log('private-vault OK')"
+          node -e "require('./agyos/runtime/agyos-runtime/lib/state-store'); console.log('state-store OK')"
+          node -e "require('./agyos/runtime/agyos-runtime/lib/private-vault.cjs'); console.log('private-vault OK')"
 
   council:
     runs-on: ubuntu-latest
@@ -117,7 +117,7 @@ jobs:
         with:
           bun-version: '1.2.4'
       - name: Run Council regression suite
-        working-directory: plugins/agyos/runtime/council
+        working-directory: agyos/runtime/council
         run: bun test
 
   documentation-pages:
