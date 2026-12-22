@@ -17,5 +17,6 @@
     "hr",
     "interviews",
     "rubrics"
-  ]
+  ],
+  "skills": "./skills"
 }

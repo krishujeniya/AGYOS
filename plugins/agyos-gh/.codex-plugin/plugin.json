@@ -2,5 +2,27 @@
   "name": "agyos-gh",
   "version": "4.0.0",
   "description": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
-  "mcpServers": "./.mcp.json"
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AGYOS GitHub MCP",
+    "shortDescription": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+    "longDescription": "Opt-in remote GitHub MCP connector (disabled by default until AGY_GITHUB_MCP_PAT is configured).",
+    "developerName": "Krish Ujeniya",
+    "category": "MCP Connectors",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "List open Dependabot and CodeQL alerts for this repository"
+    ]
+  }
 }

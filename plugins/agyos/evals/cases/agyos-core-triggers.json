@@ -1,0 +1,22 @@
+{
+  "version": "4.0.0",
+  "description": "Trigger accuracy and negative-control eval cases for the 14 core AGYOS skills.",
+  "cases": [
+    {"skill": "agyos-start", "prompt": "Onboard me to AGYOS and check plugin health", "shouldTrigger": true},
+    {"skill": "agyos-cycle", "prompt": "Run the full 7-step cycle to plan, build, review, and ship this feature", "shouldTrigger": true},
+    {"skill": "agyos-decide", "prompt": "Pick the best role and specialist skill from the 2,289-skill archive", "shouldTrigger": true},
+    {"skill": "agyos-intent", "prompt": "Turn this vague idea into a task contract with risk tier and one clarifying question", "shouldTrigger": true},
+    {"skill": "agyos-roles", "prompt": "Assign this across the 104-role matrix and 5 operational pods", "shouldTrigger": true},
+    {"skill": "agyos-skills", "prompt": "Search the archival catalog for a FastAPI security runbook", "shouldTrigger": true},
+    {"skill": "agyos-architect", "prompt": "Draft Working Backwards framing and an ADR before coding", "shouldTrigger": true},
+    {"skill": "agyos-tdd", "prompt": "Implement this fix with red-green-refactor TDD and keep test ratchet intact", "shouldTrigger": true},
+    {"skill": "agyos-review", "prompt": "Audit this git diff for OWASP Top 10:2025, secrets, and contract safety", "shouldTrigger": true},
+    {"skill": "agyos-ship", "prompt": "Ship these verified commits with CI proof and rollback instructions", "shouldTrigger": true},
+    {"skill": "agyos-memory", "prompt": "Save this durable architecture decision into PLUGIN_DATA memory", "shouldTrigger": true},
+    {"skill": "agyos-compact", "prompt": "Compact this long session into a checkpoint handoff", "shouldTrigger": true},
+    {"skill": "agyos-council", "prompt": "Run adversarial multi-perspective deliberation on this pricing decision", "shouldTrigger": true},
+    {"skill": "agyos-vault", "prompt": "Audit local plaintext secrets and encrypted exchange readiness", "shouldTrigger": true},
+    {"skill": "agyos-vault", "prompt": "Write a haiku about rainy mornings", "shouldTrigger": false},
+    {"skill": "agyos-council", "prompt": "Fix a one-character typo in README.md", "shouldTrigger": false}
+  ]
+}

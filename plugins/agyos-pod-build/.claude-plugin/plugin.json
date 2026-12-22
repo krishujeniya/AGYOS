@@ -17,5 +17,6 @@
     "architecture",
     "tdd",
     "devops"
-  ]
+  ],
+  "skills": "./skills"
 }

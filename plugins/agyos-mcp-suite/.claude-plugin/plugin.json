@@ -20,5 +20,6 @@
     "notebooklm",
     "kaggle",
     "1password"
-  ]
+  ],
+  "skills": "./skills"
 }

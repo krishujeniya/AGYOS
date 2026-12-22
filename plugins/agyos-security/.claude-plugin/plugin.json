@@ -17,5 +17,6 @@
     "pentest",
     "strix",
     "audit"
-  ]
+  ],
+  "skills": "./skills"
 }

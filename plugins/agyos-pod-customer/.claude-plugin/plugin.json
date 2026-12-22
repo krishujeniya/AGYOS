@@ -17,5 +17,6 @@
     "onboarding",
     "docs",
     "retention"
-  ]
+  ],
+  "skills": "./skills"
 }

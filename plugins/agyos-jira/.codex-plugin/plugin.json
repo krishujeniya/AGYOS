@@ -2,5 +2,27 @@
   "name": "agyos-jira",
   "version": "4.0.0",
   "description": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
-  "mcpServers": "./.mcp.json"
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AGYOS Jira MCP",
+    "shortDescription": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
+    "longDescription": "Opt-in Atlassian Jira remote MCP connector (disabled by default until AGY_JIRA_MCP_TOKEN is configured).",
+    "developerName": "Krish Ujeniya",
+    "category": "MCP Connectors",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Summarize active sprint issues and blockers from Jira"
+    ]
+  }
 }

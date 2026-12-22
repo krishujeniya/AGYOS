@@ -2,6 +2,30 @@
   "name": "agyos",
   "version": "4.0.0",
   "description": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-isolated state/memory MCP server, and instant JIT access to 2,289 archival skills, 104 roles, 148 rules, and 101 workflows.",
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AGYOS Core",
+    "shortDescription": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-i…",
+    "longDescription": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-isolated state/memory MCP server, and instant JIT access to 2,289 archival skills, 104 roles, 148 rules, and 101 workflows.",
+    "developerName": "Krish Ujeniya",
+    "category": "Workflow & Governance",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Run agyos-cycle to plan, build, review, and ship this feature safely",
+      "Use agyos-decide to pick the best role and specialist skill from the 2,289-skill catalog",
+      "Audit this change with agyos-review before pushing to main"
+    ]
+  }
 }

@@ -2,5 +2,28 @@
   "name": "agyos-media",
   "version": "4.0.0",
   "description": "Programmatic video editing, Manim explainers, faceless shorts, and Chopify clipping workflow skills (wrapper; zero bulky binaries bundled).",
-  "skills": "./skills/"
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AGYOS Media & Video Studio",
+    "shortDescription": "Programmatic video editing, Manim explainers, faceless shorts, and Chopify clipping workflow skills (wrapper; zero bulk…",
+    "longDescription": "Programmatic video editing, Manim explainers, faceless shorts, and Chopify clipping workflow skills (wrapper; zero bulky binaries bundled).",
+    "developerName": "Krish Ujeniya",
+    "category": "Media & Creative",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Script and storyboard a 45-second technical explainer with Manim",
+      "Plan a Chopify clipping pipeline for a podcast recording"
+    ]
+  }
 }

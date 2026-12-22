@@ -17,5 +17,6 @@
     "obscura",
     "cdp",
     "mcp"
-  ]
+  ],
+  "skills": "./skills"
 }

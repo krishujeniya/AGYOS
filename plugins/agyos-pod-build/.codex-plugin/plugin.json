@@ -2,5 +2,28 @@
   "name": "agyos-pod-build",
   "version": "4.0.0",
   "description": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
-  "skills": "./skills/"
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AGYOS Pod: Build",
+    "shortDescription": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+    "longDescription": "Opt-in static skill pack for pod-build (Engineering, Architecture, Product, QA, DevOps, Security, Data & AI).",
+    "developerName": "Krish Ujeniya",
+    "category": "Role Packs",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Apply pod-build architecture and TDD skills to design a new service",
+      "Run verification-loop and systematic-debugging on this bug"
+    ]
+  }
 }

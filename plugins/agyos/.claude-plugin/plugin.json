@@ -20,5 +20,10 @@
     "mcp",
     "governance"
   ],
+  "skills": "./skills",
+  "commands": "./host-commands",
+  "experimental": {
+    "evals": "evals/cases"
+  },
   "hooks": "./.claude-plugin/hooks.json"
 }

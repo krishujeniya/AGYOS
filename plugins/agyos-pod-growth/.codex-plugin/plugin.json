@@ -2,5 +2,28 @@
   "name": "agyos-pod-growth",
   "version": "4.0.0",
   "description": "Opt-in static skill pack for pod-growth (Marketing, SEO, GEO, CRO, Content, Sales & Lead Generation).",
-  "skills": "./skills/"
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AGYOS Pod: Growth",
+    "shortDescription": "Opt-in static skill pack for pod-growth (Marketing, SEO, GEO, CRO, Content, Sales & Lead Generation).",
+    "longDescription": "Opt-in static skill pack for pod-growth (Marketing, SEO, GEO, CRO, Content, Sales & Lead Generation).",
+    "developerName": "Krish Ujeniya",
+    "category": "Role Packs",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Audit landing-page conversion and SEO structure with pod-growth skills",
+      "Draft a launch sequence and pricing page positioning"
+    ]
+  }
 }

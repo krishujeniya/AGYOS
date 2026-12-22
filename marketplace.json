@@ -32,7 +32,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos.zip",
-        "sha256": "6d32c3492a5d83c6a6fa624f7e30c321981bd9a971d842d0e28ed1ddee3a5b28"
+        "sha256": "f43e5bd58e4dd8b5f83ee127a219931cfef1559045e822575e11f671aa88e147"
       }
     },
     {
@@ -57,7 +57,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-browser.zip",
-        "sha256": "0aed249a293f1c6d33dc693db1645407d0deffca187f611b983314c70cc5659e"
+        "sha256": "42e1de90ed2d60d7a88cc738739c8cc1fc0fac2792c13877056424861964d576"
       }
     },
     {
@@ -82,7 +82,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-security.zip",
-        "sha256": "2b96c375d0f29dc7ea6eacfd31a47f32a585b9986daba9013818a859f6f267ee"
+        "sha256": "da1b35909de9a141342d5388cde9c371eac009f40c391a346602614fe4e3dfa3"
       }
     },
     {
@@ -107,7 +107,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-media.zip",
-        "sha256": "1fdd7691188248258ff349a45931f8e7536b73c3f642d30cbf6b19707b44af3c"
+        "sha256": "14d2801452c750fab9568643c5b5e15b5e4ebfd526cc5eca1852640c42009fcf"
       }
     },
     {
@@ -135,7 +135,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-mcp-suite.zip",
-        "sha256": "daa99448c81e61029f3e8f147f056e7c419bb4fd4d983d7f45ed4d169e27eb0a"
+        "sha256": "7c671c2942c66350bc32f33b3130456dfd6f90c00b308d1a20384497db303290"
       }
     },
     {
@@ -160,7 +160,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-build.zip",
-        "sha256": "9c971d9a20f56e3c9f21e995aa962c9e3abbd2f75a5fe6ad3e0c9c4e9ec5a866"
+        "sha256": "15a029a17d94806019aa428ef51d31ac9dfefdb2f42c6c45de553789568af342"
       }
     },
     {
@@ -185,7 +185,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-growth.zip",
-        "sha256": "4c44a5d5454919dffc7d6f1a50d76336d9eacfe21a768d208bd6ac2dbf908140"
+        "sha256": "624881764e9522c333ce6570f8c70f931c64dcc3f140e884b148abe41caf0628"
       }
     },
     {
@@ -210,7 +210,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-customer.zip",
-        "sha256": "8857a2536e64f86c26917757bbb4eaa650a983f92371aec70d20bbd7a13e9284"
+        "sha256": "5c029a1cbb7e7ac68818d7f7fcc663907553d668ad097d2b330ef9e082f826b4"
       }
     },
     {
@@ -235,7 +235,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-gna.zip",
-        "sha256": "f6fb12e40e72c73bf65564587bdfb6b505f10190f104801d58858d0f218ffc5f"
+        "sha256": "4c59b2d31a41295a1088c06bf3235dd1264d346891773daa4a7a09d45a8fffe1"
       }
     },
     {
@@ -260,7 +260,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-pod-people.zip",
-        "sha256": "31f8790744a9ec1029944fa380e04df01f970db41330ce6ea3ea454b8d17e1cd"
+        "sha256": "d41eb117294d28b0282e4b5ab87b81292691fbff15a5862ce248159b8457434b"
       }
     },
     {
@@ -284,7 +284,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-gh.zip",
-        "sha256": "84abbdbc6f56206645d8794f0886e22a6fa7b58d074ae2eb0dddb6d923479dd8"
+        "sha256": "80068fc57eb1e13b2f44aecb7507bef99ab72ae9faf92d657a0be520d564a47e"
       }
     },
     {
@@ -307,7 +307,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-stripe.zip",
-        "sha256": "589b25ea0625c8ef266439164a8c78c9673dd559326559a421ef8d47ff5b2d59"
+        "sha256": "4b1a8e73722304cd072d37d0bba09cc1558073c254caa6e0771744761f409ef2"
       }
     },
     {
@@ -331,7 +331,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-jira.zip",
-        "sha256": "b89e70ab851b94d6ad7f21c097cbf88e9b1e3c4ed8c68a07af392b6c30519789"
+        "sha256": "830bfa7271a1adfe1328102d82df5aa8489d5ab2d118bc5caa5c4d0a3c4941e5"
       }
     },
     {
@@ -355,7 +355,7 @@
       "source": {
         "type": "archive",
         "url": "https://github.com/krishujeniya/AGYOS/releases/download/v4.0.0/agyos-workspace.zip",
-        "sha256": "9e55cce42f46c71de301daae4984e93240e59fabdea293aba0fa5eb33fe78c8e"
+        "sha256": "6b515a2078742ec49fd5c5f0bfcd8c516499c062438326c5420d7b269680c677"
       }
     }
   ]

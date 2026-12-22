@@ -15,6 +15,7 @@ import gzip
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tarfile
 from pathlib import Path
@@ -32,6 +33,21 @@ from agyos_decision import roles as roles_mod  # noqa: E402
 
 SCHEMA_PLUGIN_1_0 = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 SCHEMA_MCP_1_0 = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+
+CORE_COMMANDS = [
+    ("start", "Onboard to AGYOS, check plugin health, and route any request to the right pod or archival skill.", "agyos-start"),
+    ("cycle", "Execute the 7-step AGYOS autonomous cycle (Think, Plan, Build, Review, Test, Ship, Reflect).", "agyos-cycle"),
+    ("decide", "Select the best role, operational pod, and specialist skill from the 2,289-skill archive.", "agyos-decide"),
+    ("intent", "Compile a request into a typed task contract and apply the one-question EVPI gate.", "agyos-intent"),
+    ("architect", "Produce Working Backwards framing, PRD, C4/ADR blueprint, and vertical slice plan.", "agyos-architect"),
+    ("tdd", "Execute Red-Green-Refactor TDD with a monotonic test ratchet and Maker/Checker separation.", "agyos-tdd"),
+    ("review", "Run an independent Checker audit covering correctness, OWASP Top 10:2025, secrets, and hygiene.", "agyos-review"),
+    ("ship", "Ship verified atomic commits with CI proof, changelog, and rollback notes.", "agyos-ship"),
+    ("roles", "Query the 104-role enterprise organization matrix across 5 operational pods.", "agyos-roles"),
+    ("skills", "Search and load any of the 2,289 archival skills, 148 rules, or 101 workflows JIT.", "agyos-skills"),
+    ("council", "Run multi-perspective adversarial deliberation on high-stakes decisions.", "agyos-council"),
+    ("compact", "Compact session state into a crisp handoff checkpoint in PLUGIN_DATA.", "agyos-compact"),
+]
 
 CHECK_MISMATCHES: list[str] = []
 
@@ -181,6 +197,12 @@ def build_claude_manifest(spec: dict[str, Any], plugin: dict[str, Any]) -> dict[
         "license": spec["license"],
         "keywords": plugin["keywords"],
     }
+    pdir = PLUGINS_DIR / plugin["name"]
+    if (pdir / "skills").is_dir():
+        out["skills"] = "./skills"
+    if plugin["name"] == "agyos":
+        out["commands"] = "./host-commands"
+        out["experimental"] = {"evals": "evals/cases"}
     if plugin.get("hasHooks"):
         out["hooks"] = "./.claude-plugin/hooks.json"
     if plugin.get("settings"):
@@ -201,12 +223,25 @@ def build_codex_manifest(spec: dict[str, Any], plugin: dict[str, Any]) -> dict[s
         "name": plugin["name"],
         "version": spec["version"],
         "description": plugin["description"],
+        "author": {"name": spec["owner"]["name"], "url": spec["owner"]["url"]},
+        "homepage": spec["homepage"],
+        "repository": spec["repository"],
+        "license": spec["license"],
     }
     pdir = PLUGINS_DIR / plugin["name"]
     if (pdir / "skills").is_dir() or plugin.get("pod"):
         out["skills"] = "./skills/"
     if plugin["mcpServers"]:
         out["mcpServers"] = "./.mcp.json"
+    out["interface"] = {
+        "displayName": plugin["displayName"],
+        "shortDescription": sanitize_single_line(plugin["description"], 120),
+        "longDescription": plugin["description"],
+        "developerName": spec["owner"]["name"],
+        "category": plugin["category"],
+        "capabilities": ["Interactive", "Read", "Write"],
+        "defaultPrompt": plugin.get("suggestedPrompts", [f"Use {plugin['displayName']} to help with this task"]),
+    }
     return out
 
 
@@ -312,16 +347,65 @@ def emit_plugin_readme(spec: dict[str, Any], plugin: dict[str, Any], check: bool
     write_text(readme_path, content, check)
 
 
+def emit_core_commands(check: bool) -> None:
+    cmd_dir = CORE_DIR / "host-commands"
+    for cmd_name, desc, skill_name in CORE_COMMANDS:
+        md_content = (
+            f"---\n"
+            f'description: "{desc}"\n'
+            f"---\n\n"
+            f"# /{cmd_name}\n\n"
+            f"Load and follow the `{skill_name}` skill (`skills/{skill_name}/SKILL.md`) for the user's request.\n\n"
+            f"$ARGUMENTS\n"
+        )
+        toml_content = (
+            f'description = "{desc}"\n'
+            f'prompt = """\n'
+            f"Load and follow the {skill_name} skill (skills/{skill_name}/SKILL.md) for the user's request.\n\n"
+            f"{{{{args}}}}\n"
+            f'"""\n'
+        )
+        write_text(cmd_dir / f"{cmd_name}.md", md_content, check)
+        write_text(cmd_dir / f"{cmd_name}.toml", toml_content, check)
+
+
+def _list_plugin_files_for_hash(pdir: Path) -> list[Path]:
+    """List non-ignored files deterministically so treeSha256 matches local and CI runners."""
+    if not pdir.is_dir():
+        return []
+    rel_dir = str(pdir.relative_to(REPO_ROOT))
+    try:
+        res = subprocess.run(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", rel_dir],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            check=True,
+        )
+        paths = [
+            REPO_ROOT / entry
+            for entry in res.stdout.decode("utf-8").split("\0")
+            if entry
+        ]
+        return sorted(
+            fp for fp in paths
+            if fp.is_file() and "__pycache__" not in fp.parts and fp.suffix != ".mp4"
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return sorted(
+            fp for fp in pdir.rglob("*")
+            if fp.is_file() and "__pycache__" not in fp.parts and fp.suffix != ".mp4"
+        )
+
+
 def emit_marketplaces(spec: dict[str, Any], check: bool) -> None:
     entries_antigravity, entries_portal, entries_claude, entries_codex, entries_cursor = [], [], [], [], []
     for p in spec["plugins"]:
         source = f"./plugins/{p['name']}"
         pdir = PLUGINS_DIR / p["name"]
         h = hashlib.sha256()
-        if pdir.is_dir():
-            for fp in sorted(x for x in pdir.rglob("*") if x.is_file() and "__pycache__" not in x.parts):
-                h.update(str(fp.relative_to(pdir)).encode("utf-8"))
-                h.update(fp.read_bytes())
+        for fp in _list_plugin_files_for_hash(pdir):
+            h.update(str(fp.relative_to(pdir)).encode("utf-8"))
+            h.update(fp.read_bytes())
         tree_sha256 = h.hexdigest()
         base = {
             "name": p["name"],
@@ -392,6 +476,7 @@ def main() -> int:
 
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
     logo_bytes = LOGO_SRC.resolve().read_bytes()
+    emit_core_commands(args.check)
 
     for plugin in spec["plugins"]:
         pdir = PLUGINS_DIR / plugin["name"]

@@ -105,6 +105,29 @@ def validate_plugin(plugin: dict, errors: list[str]) -> int:
     if plugin.get("hasHooks") and not (pdir / "hooks.json").is_file():
         errors.append(f"{name}: missing root hooks.json")
 
+    codex = json.loads((pdir / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+    if not isinstance(codex.get("interface"), dict) or not codex["interface"].get("displayName"):
+        errors.append(f"{name}: .codex-plugin/plugin.json missing rich interface block")
+
+    if name == "agyos":
+        for rel_dir, min_count, glob_pat in (
+            ("host-commands", 12, "*.md"),
+            ("host-commands", 12, "*.toml"),
+            ("references", 5, "*.md"),
+            ("evals/cases", 1, "*.json"),
+        ):
+            dpath = pdir / rel_dir
+            found = list(dpath.glob(glob_pat)) if dpath.is_dir() else []
+            if len(found) < min_count:
+                errors.append(f"agyos/{rel_dir}: expected >={min_count} {glob_pat}, found {len(found)}")
+        for eval_file in (pdir / "evals/cases").glob("*.json"):
+            cases = json.loads(eval_file.read_text(encoding="utf-8")).get("cases", [])
+            if not cases:
+                errors.append(f"{eval_file}: empty eval cases")
+        claude = json.loads((pdir / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        if claude.get("commands") != "./host-commands" or claude.get("skills") != "./skills":
+            errors.append("agyos/.claude-plugin/plugin.json must declare host-commands and skills paths")
+
     est_tokens = 0
     skills_dir = pdir / "skills"
     if skills_dir.is_dir():

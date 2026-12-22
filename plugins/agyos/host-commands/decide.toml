@@ -1,0 +1,6 @@
+description = "Select the best role, operational pod, and specialist skill from the 2,289-skill archive."
+prompt = """
+Load and follow the agyos-decide skill (skills/agyos-decide/SKILL.md) for the user's request.
+
+{{args}}
+"""

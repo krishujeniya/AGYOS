@@ -2,5 +2,28 @@
   "name": "agyos-pod-customer",
   "version": "4.0.0",
   "description": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
-  "skills": "./skills/"
+  "author": {
+    "name": "Krish Ujeniya",
+    "url": "https://github.com/krishujeniya"
+  },
+  "homepage": "https://agyos.pages.dev",
+  "repository": "https://github.com/krishujeniya/AGYOS",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AGYOS Pod: Customer",
+    "shortDescription": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
+    "longDescription": "Opt-in static skill pack for pod-customer (Onboarding, Support, Success, Retention & Technical Documentation).",
+    "developerName": "Krish Ujeniya",
+    "category": "Role Packs",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create a customer onboarding checklist and troubleshooting runbook",
+      "Draft release notes and API docs for this endpoint"
+    ]
+  }
 }
