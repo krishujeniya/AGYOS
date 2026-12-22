@@ -16,15 +16,15 @@
   }));
 
   const menuButton = doc.querySelector('[data-menu]');
-  menuButton?.addEventListener('click', () => {
-    const opened = doc.body.classList.toggle('menu-open');
-    menuButton.setAttribute('aria-expanded', String(opened));
-    menuButton.setAttribute('aria-label', opened ? 'Close navigation' : 'Open navigation');
-  });
-  doc.querySelectorAll('.toplinks a').forEach(link => link.addEventListener('click', () => {
-    doc.body.classList.remove('menu-open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-  }));
+  const setMenu = (open) => {
+    doc.body.classList.toggle('menu-open', open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+    menuButton?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+  menuButton?.addEventListener('click', () => setMenu(!doc.body.classList.contains('menu-open')));
+  doc.querySelectorAll('.toplinks a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  doc.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 950) setMenu(false); }, { passive: true });
   const docsMenu = doc.querySelector('[data-docs-menu]');
   const docsSide = doc.querySelector('#docs-sidebar');
   docsMenu?.addEventListener('click', () => {
@@ -48,11 +48,18 @@
 
   doc.querySelectorAll('.code-copy').forEach(button => button.addEventListener('click', async () => {
     const content = button.closest('.code-shell')?.querySelector('code')?.textContent || '';
+    const isIcon = button.classList.contains('hero-copy-btn');
     try {
       await navigator.clipboard.writeText(content);
-      button.textContent = 'Copied';
-      window.setTimeout(() => button.textContent = 'Copy', 1500);
-    } catch { button.textContent = 'Unavailable'; }
+      if (isIcon) {
+        button.dataset.copied = 'true';
+        button.setAttribute('aria-label', 'Copied');
+        window.setTimeout(() => { delete button.dataset.copied; button.setAttribute('aria-label', 'Copy install command'); }, 1500);
+      } else {
+        button.textContent = 'Copied';
+        window.setTimeout(() => button.textContent = 'Copy', 1500);
+      }
+    } catch { if (!isIcon) button.textContent = 'Unavailable'; }
   }));
 
   // Search is backed by generated, allowlisted Markdown content.
