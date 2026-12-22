@@ -91,7 +91,19 @@ def write_text(path: Path, content: str, check: bool) -> None:
 
 def write_bytes(path: Path, data: bytes, check: bool) -> None:
     if check:
-        if not path.is_file() or path.read_bytes() != data:
+        if not path.is_file():
+            CHECK_MISMATCHES.append(str(path.relative_to(REPO_ROOT)))
+            return
+        existing = path.read_bytes()
+        if path.suffix == ".gz":
+            # Compare decompressed canonical payload so --check is independent of OS zlib build.
+            try:
+                if gzip.decompress(existing) != gzip.decompress(data):
+                    CHECK_MISMATCHES.append(str(path.relative_to(REPO_ROOT)))
+            except OSError:
+                CHECK_MISMATCHES.append(str(path.relative_to(REPO_ROOT)))
+            return
+        if existing != data:
             CHECK_MISMATCHES.append(str(path.relative_to(REPO_ROOT)))
         return
     path.parent.mkdir(parents=True, exist_ok=True)
