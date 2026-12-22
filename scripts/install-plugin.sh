@@ -39,18 +39,7 @@ run_cmd() {
 }
 
 IFS=',' read -r -a PACK_ARR <<< "$PACKS"
-PLUGIN_NAMES=()
-for p in "${PACK_ARR[@]}"; do
-  p="${p// /}"
-  if [[ -z "$p" ]]; then continue; fi
-  if [[ "$p" == "core" || "$p" == "agyos" ]]; then
-    PLUGIN_NAMES+=("agyos")
-  elif [[ "$p" == agyos-* ]]; then
-    PLUGIN_NAMES+=("$p")
-  else
-    PLUGIN_NAMES+=("agyos-$p")
-  fi
-done
+PLUGIN_NAMES=("agyos")
 
 install_antigravity() {
   if ! command -v agy >/dev/null 2>&1; then

@@ -29,11 +29,14 @@ jobs:
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           version: "latest"
-      - name: Verify single plugins/ folder (zero gemini/ directory)
+      - name: Verify single unified plugins/agyos folder (zero gemini/ directory)
         run: |
           test ! -e gemini
+          test "$(ls -1 plugins | wc -l)" -eq 1
           test -d plugins/agyos
-          test -d plugins/agyos-mcp-suite
+          for ext in browser security media mcp-suite pods connectors; do
+            test -d "plugins/agyos/extensions/${ext}"
+          done
       - name: Verify generated plugins, archives, and catalogs match source spec
         run: |
           uv run --with pyyaml python scripts/build_plugins.py --check --verify-archive
@@ -42,11 +45,11 @@ jobs:
         run: |
           bash -n scripts/install-plugin.sh
           bash -n plugins/agyos/bin/*.sh plugins/agyos/bin/agyos
-          bash -n plugins/agyos-browser/bin/obscura plugins/agyos-browser/mcp/obscura-mcp.sh
-          bash -n plugins/agyos-media/bin/chopify
-          bash -n plugins/agyos-mcp-suite/launchers/*.sh
+          bash -n plugins/agyos/extensions/browser/bin/obscura plugins/agyos/extensions/browser/mcp/obscura-mcp.sh
+          bash -n plugins/agyos/extensions/media/bin/chopify
+          bash -n plugins/agyos/extensions/mcp-suite/launchers/*.sh
           node --check plugins/agyos/mcp/agyos-mcp.cjs
-          node --check plugins/agyos-browser/mcp/obscura-server.cjs
+          node --check plugins/agyos/extensions/browser/mcp/obscura-server.cjs
           node --check plugins/agyos/bin/workspace-state.cjs
       - name: Test AGYOS plugin MCP server (14 tools) and safety guard
         run: |

@@ -8,6 +8,14 @@
         "./mcp/agyos-mcp.cjs"
       ],
       "cwd": "${PLUGIN_ROOT}"
+    },
+    "obs": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./extensions/browser/mcp/obscura-server.cjs"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
     }
   }
 }

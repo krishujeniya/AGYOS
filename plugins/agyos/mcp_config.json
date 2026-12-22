@@ -5,6 +5,12 @@
       "args": [
         "./mcp/agyos-mcp.cjs"
       ]
+    },
+    "obs": {
+      "command": "node",
+      "args": [
+        "./extensions/browser/mcp/obscura-server.cjs"
+      ]
     }
   }
 }

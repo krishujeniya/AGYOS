@@ -24,7 +24,7 @@ The system packages a Python cognitive decision kernel (`plugins/agyos/kernel/ag
 
 ## One-Line Plugin Install (All Coding Agents — Recommended)
 
-Install **AGYOS** as a standalone, zero-bloat plugin (**~669 startup tokens**, full 2,289-skill archive + 1,038 helper scripts paged JIT via MCP, all 38 `agyos` CLI commands) without overwriting `~/.gemini/` or existing plugins:
+Install **AGYOS** as **one single self-contained plugin** (`plugins/agyos/` — 18 skills under ~920 startup tokens, 5 pod agents, 12 slash commands, 2 local MCP servers / 26 tools, 38 CLI commands, and all bundled extensions under `extensions/`):
 
 ```bash
 # Antigravity CLI (agy)
@@ -44,7 +44,7 @@ npx codex-marketplace add krishujeniya/AGYOS/plugins/agyos --plugin
 git clone https://github.com/krishujeniya/AGYOS.git && cd AGYOS && make install-plugin
 ```
 
-Available opt-in marketplace packs (`./plugins/`): `agyos` (core), `agyos-browser`, `agyos-security`, `agyos-media`, `agyos-mcp-suite`, `agyos-pod-build`, `agyos-pod-growth`, `agyos-pod-customer`, `agyos-pod-gna`, `agyos-pod-people`, `agyos-gh`, `agyos-stripe`, `agyos-jira`, `agyos-workspace`. See [`plugins/agyos/README.md`](plugins/agyos/README.md) and [`docs/plugins-catalog.json`](docs/plugins-catalog.json).
+Bundled inside `plugins/agyos/extensions/`: `browser` (Obscura headless MCP + CLI), `security` (Strix), `media` (Video Studio + Chopify), `mcp-suite` (14 external MCP launchers), `pods` (56 curated static skills), and `connectors` (credential-gated templates for GitHub, Stripe, Jira, Google Workspace). See [`plugins/agyos/README.md`](plugins/agyos/README.md) and [`docs/plugins-catalog.json`](docs/plugins-catalog.json).
 
 ---
 

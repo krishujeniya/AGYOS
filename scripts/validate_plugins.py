@@ -115,11 +115,17 @@ def validate_plugin(plugin: dict, errors: list[str]) -> int:
             ("host-commands", 12, "*.toml"),
             ("references", 5, "*.md"),
             ("evals/cases", 1, "*.json"),
+            ("extensions/pods", 5, "pod-*"),
+            ("extensions/connectors", 4, "*"),
+            ("extensions/mcp-suite/launchers", 14, "*.sh"),
         ):
             dpath = pdir / rel_dir
             found = list(dpath.glob(glob_pat)) if dpath.is_dir() else []
             if len(found) < min_count:
                 errors.append(f"agyos/{rel_dir}: expected >={min_count} {glob_pat}, found {len(found)}")
+        for ext in ("browser", "security", "media", "mcp-suite", "pods", "connectors"):
+            if not (pdir / "extensions" / ext).is_dir():
+                errors.append(f"agyos: missing extensions/{ext}")
         for eval_file in (pdir / "evals/cases").glob("*.json"):
             cases = json.loads(eval_file.read_text(encoding="utf-8")).get("cases", [])
             if not cases:
@@ -151,6 +157,10 @@ def main() -> int:
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
     errors: list[str] = []
     core_tokens = 0
+
+    plugin_dirs = sorted(p.name for p in PLUGINS_DIR.iterdir() if p.is_dir())
+    if plugin_dirs != ["agyos"]:
+        errors.append(f"Expected strictly ['agyos'] under plugins/, found {plugin_dirs}")
 
     for plugin in spec["plugins"]:
         toks = validate_plugin(plugin, errors)

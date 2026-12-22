@@ -25,6 +25,11 @@ run_py() {
 
 find_sibling_plugin() {
   local sib="$1"
+  local short="${sib#agyos-}"
+  if [[ -d "${PLUGIN_ROOT}/extensions/${short}" ]]; then
+    echo "${PLUGIN_ROOT}/extensions/${short}"
+    return 0
+  fi
   for base in "$(dirname "$PLUGIN_ROOT")" "$HOME/.gemini/config/plugins" "$HOME/.claude/plugins" "$HOME/.codex/plugins"; do
     if [[ -d "${base}/${sib}" ]]; then
       echo "${base}/${sib}"

@@ -1,5 +1,0 @@
-{
-  "name": "agyos-mcp-suite",
-  "version": "4.0.0",
-  "description": "All 14 optional local MCP launchers (AWS, Azure, Clerk, Deepnote, Docker Hub, Gemini Notebook, Google Flow, IBM, Kaggle, MongoDB, Travis, 1Password) plus interactive credential setup."
-}

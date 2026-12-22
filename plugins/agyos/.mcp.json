@@ -5,6 +5,12 @@
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/mcp/agyos-mcp.cjs"
       ]
+    },
+    "obs": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/extensions/browser/mcp/obscura-server.cjs"
+      ]
     }
   }
 }

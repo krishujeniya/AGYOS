@@ -1,8 +1,8 @@
 {
   "name": "agyos",
-  "displayName": "AGYOS Core",
+  "displayName": "AGYOS",
   "version": "4.0.0",
-  "description": "Flagship AGYOS plugin: 14 agyos-* workflow skills, 5 operational pod agents, fail-closed R3 safety hooks, PLUGIN_DATA-isolated state/memory MCP server, and instant JIT access to 2,289 archival skills, 104 roles, 148 rules, and 101 workflows.",
+  "description": "All-in-one AGYOS plugin: 18 skills, 5 operational pod agents, 12 slash commands, fail-closed R3 safety hooks, 2 local MCP servers (agyos + Obscura headless browser), 38 CLI commands, and bundled extensions (Strix, Video Studio, Chopify, 14 MCP launchers, 5 pod packs, 4 connector templates, 2,289 archival skills + 1,038 assets).",
   "author": "Krish Ujeniya",
   "license": "Apache-2.0",
   "keywords": [
@@ -13,6 +13,9 @@
     "tdd",
     "evpi",
     "mcp",
+    "browser",
+    "security",
+    "media",
     "governance"
   ],
   "mcpServers": "./mcp.json",
