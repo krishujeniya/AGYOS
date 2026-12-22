@@ -181,7 +181,7 @@ jobs:
       - name: Test AGYOS plugin MCP server and safety guard
         run: |
           node --test plugins/agyos/tests/test_mcp.cjs
-          uv run pytest plugins/agyos/tests/test_guard.py -v
+          uv run python -m unittest plugins/agyos/tests/test_guard.py -v
       - name: Dry-run universal installer
         run: |
           HOME="$(mktemp -d)" bash scripts/install-plugin.sh --host codex --packs core,browser --dry-run
