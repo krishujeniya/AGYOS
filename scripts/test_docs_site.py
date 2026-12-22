@@ -41,7 +41,7 @@ def main():
         assert page.exists(), 'Missing ' + str(page)
         content = page.read_text(encoding='utf-8')
         assert 'id="doc-content"' in content and '<article' in content, 'Missing actual rendered documentation'
-        assert 'data-search-open' in content and 'docs-sidebar' in content, 'Missing reader navigation/search'
+        assert 'id="search-dialog"' in content and 'docs-sidebar' in content, 'Missing reader navigation/search'
         assert '<script' in content and 'site.js' in content
         assert '<script>alert(' not in content, 'Suspicious unsanitized HTML'
         for href in re.findall(r'href="([^"]+)"',content):
